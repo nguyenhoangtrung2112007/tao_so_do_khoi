@@ -29,7 +29,7 @@ svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
 <div class="wrap">
 <div>
  <div class="card">
-  <h1>Sơ đồ khối mặt bằng</h1>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><h1 style="margin:0">Sơ đồ khối mặt bằng</h1><select id="th" style="width:auto"><option value="auto">Theo thiết bị</option><option value="light">☀ Sáng</option><option value="dark">🌙 Tối</option></select></div>
   <div class="row">
    <label>Dạng đất<select id="mode"><option value="rect">Chữ nhật</option><option value="quad">Tứ giác (4 cạnh + 1 chéo)</option></select></label>
    <label>Khi đổi đường chéo<select id="lock"><option value="r">Giữ tỉ lệ</option><option value="w">Giữ ngang, đổi dọc</option><option value="h">Giữ dọc, đổi ngang</option></select></label>
@@ -59,7 +59,8 @@ svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
 </div>
 <div>
  <div class="card" style="margin-bottom:12px">
-  <div style="padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--bd)"><h2>Phương án</h2><label style="margin-bottom:8px">Tên phương án đang mở<input type="text" id="pn"></label><div class="row"><button id="pnew" style="flex:1">+ Phương án mới</button><button id="pdup" style="flex:1">Nhân bản</button></div><div class="list" id="pl"></div><div class="hint">Mọi chỉnh sửa tự lưu vào phương án đang mở. Bấm tên phương án để mở lại.</div></div>
+  <div style="padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--bd)"><h2>Phương án</h2><label style="margin-bottom:8px">Tên phương án đang mở<input type="text" id="pn"></label><div class="row"><button id="pnew" style="flex:1">+ Phương án mới</button><button id="pdup" style="flex:1">Nhân bản</button></div><div class="row"><button id="pexp" style="flex:1">⬇ Xuất file</button><button id="pimp" style="flex:1">⬆ Nhập file</button><input type="file" id="pf" accept=".json,application/json" hidden></div><div class="hint" id="pmsg"></div>
+<div class="list" id="pl"></div><div class="hint">Mọi chỉnh sửa tự lưu vào phương án đang mở. Bấm tên phương án để mở lại.</div></div>
   <h2>Khu vực đang chọn</h2>
   <div id="edl" style="display:none"><div class="row"><label>Màu nét<input type="color" id="lc"></label><label>Độ dày<input type="number" id="lw" min="1" max="12" step="1"></label></div><div class="row"><button class="d" id="ldel">Xoá nét này</button></div><div class="hint">Kéo chấm tròn để đổi đầu mút, ô vuông để uốn cong, kéo thân nét để di chuyển.</div></div>
   <div id="ed">
@@ -258,5 +259,16 @@ $("pn").addEventListener("input",e=>{const a=plans(),r=a.find(p=>p.id===st.pid);
 $("pl").addEventListener("click",e=>{const x=e.target.dataset.x;
  if(x){if(armed===x){const a=plans().filter(p=>p.id!==x);putPlans(a);armed="";if(x===st.pid){if(a.length)openPlan(a[0].id);else newPlan(false)}else listPlans()}else{armed=x;e.target.textContent="Xoá?"}return}
  armed="";const d=e.target.closest("[data-p]");if(d)openPlan(d.dataset.p)});
-lotFill();ensurePlan();all();listPlans();$("pn").value=st.pn||"";
+$("pexp").onclick=()=>{save();const b=new Blob([JSON.stringify({v:1,plans:plans()})],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="phuong-an-so-do-khoi.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$("pmsg").textContent="Đã xuất "+plans().length+" phương án (xem trong thư mục Tải xuống)."};
+$("pimp").onclick=()=>$("pf").click();
+$("pf").addEventListener("change",e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();
+ r.onload=()=>{try{const o=JSON.parse(r.result),inc=Array.isArray(o)?o:o.plans;if(!Array.isArray(inc))throw 0;const a=plans();let n=0;
+  inc.forEach(p=>{if(p&&p.id&&p.d&&Array.isArray(p.d.b)){const i=a.findIndex(x=>x.id===p.id);if(i<0)a.push(p);else a[i]=p;n++}});
+  putPlans(a);if(a.some(p=>p.id===st.pid))openPlan(st.pid);else listPlans();$("pmsg").textContent="Đã nhập "+n+" phương án."}catch(x){$("pmsg").textContent="File không hợp lệ."}e.target.value=""};
+ r.readAsText(fl)});
+function setTheme(t){const r=document.documentElement;if(t==="light"||t==="dark"){r.setAttribute("data-theme",t);r.style.colorScheme=t}else{r.removeAttribute("data-theme");r.style.colorScheme="light dark"}try{localStorage.setItem("sdt",t)}catch(e){}$("th").value=t;draw()}
+let t0="auto";try{t0=localStorage.getItem("sdt")||"auto"}catch(e){}
+$("th").onchange=e=>setTheme(e.target.value);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>draw());
+lotFill();ensurePlan();setTheme(t0);all();listPlans();$("pn").value=st.pn||"";
 </script></body></html>
