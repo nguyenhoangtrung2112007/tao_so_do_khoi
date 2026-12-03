@@ -8,23 +8,26 @@
 :root[data-theme="dark"]{--bg:#14171d;--card:#1d222b;--tx:#e8ebf1;--mut:#9aa3b5;--bd:#333b49;--ac:#6b9bff;--grid:#2a303b}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{display:grid;grid-template-columns:1fr 320px;gap:12px;padding:12px;max-width:1200px;margin:0 auto}
-@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+.wrap{display:grid;grid-template-columns:1fr 330px;gap:12px;padding:12px;max-width:1240px;margin:0 auto}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
 h1{font-size:17px;margin:0 0 8px}h2{font-size:14px;margin:0 0 8px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:8px}
-label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:2px;flex:1;min-width:70px}
-select,input[type=text],input[type=number]{width:100%;padding:7px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
-input[type=color]{width:100%;height:34px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);padding:2px}
-button{padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;cursor:pointer}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:end;margin-bottom:8px}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:2px;flex:1;min-width:66px}
+label.chk{flex:0 0 auto;flex-direction:row;align-items:center;gap:5px;color:var(--tx);cursor:pointer;user-select:none}
+select,input[type=text],input[type=number]{width:100%;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+input[type=color]{width:100%;height:33px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);padding:2px;cursor:pointer}
+button{padding:7px 9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.45;cursor:not-allowed}
 button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.d{color:#d33}
-.sw{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.sw i{width:24px;height:24px;border-radius:6px;border:1px solid var(--bd);cursor:pointer}
+.sep{width:1px;height:24px;background:var(--bd);align-self:center;margin:0 2px}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.sw i{width:23px;height:23px;border-radius:6px;border:1px solid var(--bd);cursor:pointer}
 svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
 .list div{display:flex;align-items:center;gap:8px;padding:6px;border-radius:8px;cursor:pointer}
 .list div.on{background:var(--bg);outline:1px solid var(--ac)}
-.list b{flex:1;font-weight:500}.list span{color:var(--mut)}.dot{width:14px;height:14px;border-radius:4px;border:1px solid var(--bd)}
-.tot{border-top:1px solid var(--bd);margin-top:6px;padding-top:8px;color:var(--mut)}
-.hint{color:var(--mut);font-size:12px;margin-top:6px}.list button{padding:2px 8px}
+.list b{flex:1;font-weight:500}.list span{color:var(--mut);font-size:13px}.dot{width:14px;height:14px;border-radius:4px;border:1px solid var(--bd);flex-shrink:0}
+.tot{border-top:1px solid var(--bd);margin-top:6px;padding-top:8px;color:var(--mut);line-height:1.6}
+.hint{color:var(--mut);font-size:12px;margin-top:6px;line-height:1.45}.list button{padding:2px 8px}
 </style></head><body>
 <div class="wrap">
 <div>
@@ -35,32 +38,45 @@ svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
    <label>Khi đổi đường chéo<select id="lock"><option value="r">Giữ tỉ lệ</option><option value="w">Giữ ngang, đổi dọc</option><option value="h">Giữ dọc, đổi ngang</option></select></label>
   </div>
   <div class="row" id="rectF">
-   <label>Mặt tiền / ngang (m)<input type="number" id="W" step="0.05" min="1"></label>
-   <label>Chiều sâu / dọc (m)<input type="number" id="D" step="0.05" min="1"></label>
+   <label>Ngang (m)<input type="number" id="W" step="0.05" min="1"></label>
+   <label>Dọc (m)<input type="number" id="D" step="0.05" min="1"></label>
+   <button type="button" id="swapLot" title="Đảo ngang và dọc" style="align-self:end;white-space:nowrap">⇄ Đảo</button>
    <label>Đường chéo (m)<input type="number" id="L" step="0.05" min="1"></label>
   </div>
   <div class="row" id="quadF" style="display:none">
-   <label>Mặt tiền (cạnh dưới)<input type="number" id="qa" step="0.05" min="1"></label>
+   <label>Cạnh dưới (m)<input type="number" id="qa" step="0.05" min="1"></label>
    <label>Cạnh phải<input type="number" id="qb" step="0.05" min="1"></label>
    <label>Cạnh trên<input type="number" id="qc" step="0.05" min="1"></label>
    <label>Cạnh trái<input type="number" id="qd" step="0.05" min="1"></label>
    <label>Chéo (trái-dưới → phải-trên)<input type="number" id="qe" step="0.05" min="1"></label>
   </div>
   <div class="hint" id="lerr" style="color:#d33"></div>
-  <div class="row">
-   <label style="flex:0 0 auto;flex-direction:row;align-items:center;gap:6px;color:var(--tx)"><input type="checkbox" id="snap" checked>Bám lưới</label>
-   <label style="flex:0 0 90px">Bước bám (m)<input type="number" id="step" value="0.05" step="0.01" min="0.01"></label>
-   <label style="flex:0 0 auto;flex-direction:row;align-items:center;gap:6px;color:var(--tx)"><input type="checkbox" id="ratio">Giữ tỉ lệ khi kéo góc</label>
+  <div class="row" style="align-items:center">
+   <label class="chk"><input type="checkbox" id="snap" checked>Bám lưới &amp; mép khối</label>
+   <label style="flex:0 0 85px">Bước (m)<input type="number" id="step" value="0.05" step="0.01" min="0.01"></label>
+   <label class="chk"><input type="checkbox" id="ratio">Giữ tỉ lệ khi kéo góc</label>
   </div>
-  <div class="row" id="tools"><button data-t="sel" class="p">Chọn</button><button data-t="rect">▭ Khối</button><button data-t="ellipse">◯ Tròn</button><button data-t="tri">△ Tam giác</button><button data-t="line">╱ Đường thẳng</button><button data-t="curve">◠ Đường cong</button><button id="bu" title="Ctrl+Z">↶ Quay lại</button><button id="br" title="Ctrl+Y">↷ Làm lại</button></div>
+  <div class="row" id="tools">
+   <button data-t="sel" class="p">Chọn</button>
+   <button data-t="rect">▭ Khối</button>
+   <button data-t="ellipse">◯ Tròn</button>
+   <button data-t="tri">△ Tam giác</button>
+   <button data-t="line">╱ Thẳng</button>
+   <button data-t="curve">◠ Cong</button>
+   <span class="sep"></span>
+   <button id="undo" title="Hoàn tác (Ctrl+Z)" disabled>↶</button>
+   <button id="redo" title="Làm lại (Ctrl+Y)" disabled>↷</button>
+   <button id="exppng" title="Tải ảnh PNG độ nét cao">🖼 PNG</button>
+   <button id="expsvg" title="Tải vector SVG">📐 SVG</button>
+  </div>
   <svg id="cv"></svg>
-  <div class="hint">Kéo khối để di chuyển. Chọn khối rồi kéo chấm tròn ở góc để đổi cả ngang lẫn dọc (theo đường chéo), kéo thanh ở giữa cạnh để chỉ đổi ngang hoặc chỉ đổi dọc. Mặt tiền nằm ở cạnh dưới.</div>
+  <div class="hint">Kéo khối để di chuyển (tự bắt mép khối lân cận). Kéo chấm tròn trên đỉnh để xoay góc (giữ <b>Shift</b> xoay từng 15°). Phím tắt: <b>Ctrl+Z / Y</b> hoàn tác, <b>Mũi tên</b> nhích khối, <b>Ctrl+D</b> nhân đôi, <b>Delete</b> xóa.</div>
  </div>
 </div>
 <div>
  <div class="card" style="margin-bottom:12px">
-  <div style="padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--bd)"><h2>Phương án</h2><label style="margin-bottom:8px">Tên phương án đang mở<input type="text" id="pn"></label><div class="row"><button id="pnew" style="flex:1">+ Phương án mới</button><button id="pdup" style="flex:1">Nhân bản</button></div><div class="row"><button id="pexp" style="flex:1">⬇ Xuất file</button><button id="pimp" style="flex:1">⬆ Nhập file</button><input type="file" id="pf" accept=".json,application/json" hidden></div><div class="hint" id="pmsg"></div>
-<div class="list" id="pl"></div><div class="hint">Mọi chỉnh sửa tự lưu vào phương án đang mở. Bấm tên phương án để mở lại.</div></div>
+  <div style="padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--bd)"><h2>Phương án</h2><label style="margin-bottom:8px">Tên phương án đang mở<input type="text" id="pn"></label><div class="row"><button id="pnew" style="flex:1">+ Phương án mới</button><button id="pdup" style="flex:1">Nhân bản</button></div><div class="row"><button id="pexp" style="flex:1">⬇ Xuất JSON</button><button id="pimp" style="flex:1">⬆ Nhập JSON</button><input type="file" id="pf" accept=".json,application/json" hidden></div><div class="hint" id="pmsg"></div>
+<div class="list" id="pl"></div><div class="hint">Tự động lưu vào trình duyệt. Bấm tên phương án để chuyển đổi.</div></div>
   <h2>Khu vực đang chọn</h2>
   <div id="edl" style="display:none"><div class="row"><label>Màu nét<input type="color" id="lc"></label><label>Độ dày<input type="number" id="lw" min="1" max="12" step="1"></label></div><div class="row"><button class="d" id="ldel">Xoá nét này</button></div><div class="hint">Kéo chấm tròn để đổi đầu mút, ô vuông để uốn cong, kéo thân nét để di chuyển.</div></div>
   <div id="ed">
@@ -68,15 +84,27 @@ svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
    <div class="row">
     <label>Ngang (m)<input type="number" id="w" step="0.05" min="0.1"></label>
     <label>Dọc (m)<input type="number" id="h" step="0.05" min="0.1"></label>
+    <button type="button" id="swapBlock" title="Đảo ngang và dọc" style="align-self:end;white-space:nowrap">⇄ Đảo</button>
     <label>Chéo (m)<input type="number" id="dg" step="0.05" min="0.1"></label>
    </div>
    <div class="row">
     <label>Vị trí X (m)<input type="number" id="x" step="0.05"></label>
     <label>Vị trí Y (m)<input type="number" id="y" step="0.05"></label>
+    <label>Xoay (°)<input type="number" id="rot" step="1"></label>
+   </div>
+   <div class="row" style="margin-bottom:8px">
+    <label class="chk"><input type="checkbox" id="dash">Viền nét đứt</label>
+    <label class="chk" title="Không tính vào mật độ xây dựng (sân vườn, khoảng lùi, thông tầng)"><input type="checkbox" id="ex">Trừ mật độ</label>
    </div>
    <div class="sw" id="sw"></div>
-   <div class="row"><label>Màu tuỳ chọn<input type="color" id="c"></label>
-    <button id="lk">🔒 Khoá</button><button id="dup">Nhân đôi</button><button class="d" id="del">Xoá</button></div>
+   <div class="row">
+    <label style="min-width:52px">Màu<input type="color" id="c"></label>
+    <button id="lk" title="Khoá/Mở khoá">🔒</button>
+    <button id="lup" title="Đưa lên lớp trên">▲</button>
+    <button id="ldn" title="Đưa xuống lớp dưới">▼</button>
+    <button id="dup" title="Nhân đôi (Ctrl+D)">Nhân đôi</button>
+    <button class="d" id="del" title="Xoá (Delete)">Xoá</button>
+   </div>
   </div>
   <button class="p" id="add" style="width:100%">+ Thêm khu vực</button>
  </div>
@@ -94,30 +122,38 @@ let st={mode:"rect",W:8,D:12,q:{a:8,b:12,c:8,d:12,e:14.42},b:[
 {n:"Phòng bếp",x:0,y:4.35,w:3.45,h:3,c:PAL[2]},
 {n:"Phòng ngủ 1",x:4.95,y:5.65,w:3.05,h:4,c:PAL[0]},
 {n:"Phòng khách",x:0,y:7.35,w:4.95,h:4.65,c:PAL[3]},
-{n:"Phòng thờ",x:4.95,y:9.65,w:3.05,h:2.35,c:PAL[4]}]};
-let sel=0,drag=null,tool="sel",selL=-1,armed="";let undo=[],redo=[],prevJ=null,lastT=0,skipH=false;
+{n:"Phòng thờ",x:4.95,y:9.65,w:3.05,h:2.35,c:PAL[4]}],l:[]};
+let sel=0,drag=null,tool="sel",selL=-1,armed="",hist=[],redoSt=[],focusSnap="";
 const f=v=>(Math.round(v*100)/100).toString().replace(".",",");
 const ar=b=>b.t==="ellipse"?Math.PI*b.w*b.h/4:b.t==="tri"?b.w*b.h/2:b.w*b.h;
-function shp(b,x,y,w,h,on,ac){const a=`class="blk" fill="${b.c}" fill-opacity=".85" stroke="${on?ac:"#555"}" stroke-width="${on?3:1}" style="cursor:move"`;
+function shp(b,x,y,w,h,on,ac){
+ const ds=b.dash?` stroke-dasharray="6 4"`:"";
+ const a=`class="blk" fill="${b.c}" fill-opacity="${b.ex?".55":".85"}" stroke="${on?ac:"#555"}" stroke-width="${on?2.5:1.2}"${ds} style="cursor:move"`;
  return b.t==="ellipse"?`<ellipse ${a} cx="${x+w/2}" cy="${y+h/2}" rx="${w/2}" ry="${h/2}"/>`:b.t==="tri"?`<polygon ${a} points="${x+w/2},${y} ${x+w},${y+h} ${x},${y+h}"/>`:`<rect ${a} x="${x}" y="${y}" width="${w}" height="${h}"/>`}
-const esc=s=>s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const esc=s=>String(s||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 function plans(){try{return JSON.parse(localStorage.getItem("sdp"))||[]}catch(e){return[]}}
 function putPlans(a){try{localStorage.setItem("sdp",JSON.stringify(a))}catch(e){}}
 function pdata(){const o=JSON.parse(JSON.stringify(st));delete o.pid;delete o.pn;return o}
-function track(){const j=JSON.stringify(pdata());if(prevJ===null){prevJ=j;uiH();return}if(j===prevJ)return;
- if(!skipH){const now=Date.now(),co=drag?!!drag.hp:now-lastT<700;
-  if(!co){undo.push(prevJ);if(undo.length>100)undo.shift();redo=[]}
-  if(drag)drag.hp=true;lastT=now}
- prevJ=j;uiH()}
-function uiH(){$("bu").disabled=!undo.length;$("br").disabled=!redo.length}
-function applyJ(j){skipH=true;const pid=st.pid,pn=st.pn;st=Object.assign({mode:"rect",W:8,D:12,q:{a:8,b:12,c:8,d:12,e:14.42},l:[]},JSON.parse(j),{pid,pn});
- if(sel>=st.b.length)sel=st.b.length-1;selL=-1;lotFill();all();skipH=false;prevJ=j;uiH()}
-function doUndo(){if(!undo.length)return;redo.push(prevJ);applyJ(undo.pop())}
-function doRedo(){if(!redo.length)return;undo.push(prevJ);applyJ(redo.pop())}
-function save(){track();try{localStorage.setItem("sdk",JSON.stringify(st))}catch(e){}
+function snapState(){return JSON.stringify(pdata())}
+function updHistBtn(){$("undo").disabled=!hist.length;$("redo").disabled=!redoSt.length}
+function pushHist(s){if(!s||s===snapState())return;hist.push(s);if(hist.length>60)hist.shift();redoSt=[];updHistBtn()}
+function commit(){pushHist(snapState())}
+function applySnap(s){
+ const o=JSON.parse(s),pid=st.pid,pn=st.pn;
+ st=Object.assign({mode:"rect",W:8,D:12,q:{a:8,b:12,c:8,d:12,e:14.42},b:[],l:[]},o,{pid,pn});
+ sel=st.b.length?Math.max(0,Math.min(sel,st.b.length-1)):-1;
+ selL=st.l.length?Math.max(-1,Math.min(selL,st.l.length-1)):-1;
+ lotFill();all();updHistBtn()
+}
+function undo(){if(!hist.length)return;redoSt.push(snapState());applySnap(hist.pop())}
+function redo(){if(!redoSt.length)return;hist.push(snapState());applySnap(redoSt.pop())}
+$("undo").onclick=undo;$("redo").onclick=redo;
+
+function save(){try{localStorage.setItem("sdk",JSON.stringify(st))}catch(e){}
  if(st.pid){const a=plans(),r=a.find(p=>p.id===st.pid);if(r){r.d=pdata();r.ts=Date.now();putPlans(a)}}}
-try{const r=localStorage.getItem("sdk");if(r){const o=JSON.parse(r);if(o&&o.b&&o.b.length)st=o}}catch(e){}
-st.mode=st.mode||"rect";st.q=st.q||{a:st.W,b:st.D,c:st.W,d:st.D,e:Math.hypot(st.W,st.D)};
+try{const r=localStorage.getItem("sdk");if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.b))st=o}}catch(e){}
+st.mode=st.mode||"rect";st.l=st.l||[];st.q=st.q||{a:st.W,b:st.D,c:st.W,d:st.D,e:Math.hypot(st.W,st.D)};
+
 function geo(){
  const R=()=>({pts:[[0,st.D],[st.W,st.D],[st.W,0],[0,0]],W:st.W,D:st.D,area:st.W*st.D});
  const er=$("lerr");er.textContent="";
@@ -131,101 +167,184 @@ function geo(){
  let A=0;for(let i=0;i<4;i++){const p=pts[i],q=pts[(i+1)%4];A+=p[0]*q[1]-q[0]*p[1]}
  return geo.last={pts,W:Math.max(...xs)-x0,D:y1-Math.min(...ys),area:Math.abs(A)/2}
 }
-function draw(){
- const gm=geo(),W=gm.W,D=gm.D,vw=W*S+2*P,vh=D*S+2*P+20,cv=$("cv");
+
+function draw(forExport=false){
+ const gm=geo(),W=gm.W,D=gm.D,vw=W*S+2*P,vh=D*S+2*P+24,cv=$("cv");
  cv.setAttribute("viewBox",`0 0 ${vw} ${vh}`);
  let g="",st2=getComputedStyle(document.documentElement);
- const tx=st2.getPropertyValue("--tx"),mut=st2.getPropertyValue("--mut"),grid=st2.getPropertyValue("--grid"),ac=st2.getPropertyValue("--ac");
+ const bg=st2.getPropertyValue("--bg").trim()||"#ffffff";
+ const tx=st2.getPropertyValue("--tx").trim()||"#1d2330";
+ const mut=st2.getPropertyValue("--mut").trim()||"#6b7385";
+ const grid=st2.getPropertyValue("--grid").trim()||"#e6e9ef";
+ const ac=st2.getPropertyValue("--ac").trim()||"#2f6fed";
+ if(forExport)g+=`<rect x="0" y="0" width="${vw}" height="${vh}" fill="${bg}"/>`;
  for(let i=0;i<=W;i++)g+=`<line x1="${P+i*S}" y1="${P}" x2="${P+i*S}" y2="${P+D*S}" stroke="${grid}"/>`;
  for(let j=0;j<=D;j++)g+=`<line x1="${P}" y1="${P+j*S}" x2="${P+W*S}" y2="${P+j*S}" stroke="${grid}"/>`;
- {const pt=gm.pts;
- 
- 
+ const pt=gm.pts;
  g+=`<polygon points="${pt.map(p=>(P+p[0]*S)+","+(P+p[1]*S)).join(" ")}" fill="none" stroke="${tx}" stroke-width="2" stroke-dasharray="8 4"/>`;
- if(st.mode==="quad"){const cx0=pt.reduce((s,p)=>s+p[0],0)/4,cy0=pt.reduce((s,p)=>s+p[1],0)/4;
+ if(st.mode==="quad"){
+  const cx0=pt.reduce((s,p)=>s+p[0],0)/4,cy0=pt.reduce((s,p)=>s+p[1],0)/4;
   pt.forEach((p,i)=>{const q=pt[(i+1)%4],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,L=Math.hypot(p[0]-q[0],p[1]-q[1]),dx=mx-cx0,dy=my-cy0,dl=Math.hypot(dx,dy)||1;
    g+=`<text x="${P+mx*S+dx/dl*20}" y="${P+my*S+dy/dl*20+4}" text-anchor="middle" font-size="13" fill="${mut}">${f(L)} m</text>`});
-  g+=`<line x1="${P+pt[0][0]*S}" y1="${P+pt[0][1]*S}" x2="${P+pt[1][0]*S}" y2="${P+pt[1][1]*S}" stroke="#e8742a" stroke-width="4"/>`}}
- if(st.mode==="rect")g+=`<text x="${P+W*S/2}" y="${P-22}" text-anchor="middle" font-size="14" fill="${mut}">${f(W)} m</text>`;
- if(st.mode==="rect")g+=`<text transform="translate(${P-26},${P+D*S/2}) rotate(-90)" text-anchor="middle" font-size="14" fill="${mut}">sâu ${f(D)} m</text>`;
- g+=`<text x="${P+W*S/2}" y="${P+D*S+30}" text-anchor="middle" font-size="13" font-weight="600" fill="#e8742a">MẶT TIỀN · ${f(st.mode==="rect"?W:st.q.a)} m</text>`;
- if(st.mode==="rect")g+=`<rect x="${P}" y="${P+D*S+4}" width="${W*S}" height="3" fill="#e8742a"/>`;
+  g+=`<line x1="${P+pt[0][0]*S}" y1="${P+pt[0][1]*S}" x2="${P+pt[1][0]*S}" y2="${P+pt[1][1]*S}" stroke="#e8742a" stroke-width="4"/>`;
+ }
+ if(st.mode==="rect"){
+  g+=`<text x="${P+W*S/2}" y="${P-22}" text-anchor="middle" font-size="14" fill="${mut}">${f(W)} m</text>`;
+  g+=`<text transform="translate(${P-26},${P+D*S/2}) rotate(-90)" text-anchor="middle" font-size="14" fill="${mut}">${f(D)} m</text>`;
+  g+=`<rect x="${P}" y="${P+D*S+4}" width="${W*S}" height="3" fill="#e8742a"/>`;
+ }
+ g+=`<text x="${P+W*S/2}" y="${P+D*S+30}" text-anchor="middle" font-size="13" font-weight="600" fill="#e8742a">${f(st.mode==="rect"?W:st.q.a)} m</text>`;
+
  st.b.forEach((b,i)=>{
-  const x=P+b.x*S,y=P+b.y*S,w=b.w*S,h=b.h*S,on=i===sel&&selL<0;
+  const x=P+b.x*S,y=P+b.y*S,w=b.w*S,h=b.h*S,on=!forExport&&i===sel&&selL<0;
   const fs=Math.max(8,Math.min(15,w/7,h/4));
-  const cx=x+w/2,cy=y+h/2;
-  g+=`<g data-i="${i}">${shp(b,x,y,w,h,on,ac)}
-  <text x="${cx}" y="${cy-fs*.6}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#1d2330" pointer-events="none">${esc(b.n)}</text>
-  <text x="${cx}" y="${cy+fs*.8}" text-anchor="middle" font-size="${fs*.9}" fill="#1d2330" pointer-events="none">${f(ar(b))} m²</text>
-  <text x="${cx}" y="${cy+fs*2.1}" text-anchor="middle" font-size="${fs*.75}" fill="#3b4254" pointer-events="none">${f(b.w)} × ${f(b.h)}</text>`;
-  if(b.k)g+=`<text x="${x+w-4}" y="${y+15}" text-anchor="end" font-size="13" pointer-events="none">🔒</text>`;
-  
-  
+  const cx=x+w/2,cy=y+h/2,ang=b.r||0;
+  const norm=((ang%360)+360)%360,flipTxt=(norm>95&&norm<265)?` transform="rotate(180 ${cx} ${cy})"`:"";
+  g+=`<g data-i="${i}"${ang?` transform="rotate(${ang} ${cx} ${cy})"`:""}>${shp(b,x,y,w,h,on,ac)}
+  <g${flipTxt}>
+   <text x="${cx}" y="${cy-fs*.6}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#1d2330" pointer-events="none">${esc(b.n)}</text>
+   <text x="${cx}" y="${cy+fs*.8}" text-anchor="middle" font-size="${fs*.9}" fill="#1d2330" pointer-events="none">${f(ar(b))} m²</text>
+   <text x="${cx}" y="${cy+fs*2.1}" text-anchor="middle" font-size="${fs*.75}" fill="#3b4254" pointer-events="none">${f(b.w)} × ${f(b.h)}</text>
+  </g>`;
+  if(b.k&&!forExport)g+=`<text x="${x+w-4}" y="${y+15}" text-anchor="end" font-size="13" pointer-events="none">🔒</text>`;
   g+=`</g>`;
  });
+
  st.l.forEach((L,i)=>{const A=L.a,B=L.b,d=L.t==="curve"?`M${P+A[0]*S},${P+A[1]*S} Q${P+L.q[0]*S},${P+L.q[1]*S} ${P+B[0]*S},${P+B[1]*S}`:`M${P+A[0]*S},${P+A[1]*S} L${P+B[0]*S},${P+B[1]*S}`;
- g+=`<g data-l="${i}"><path d="${d}" fill="none" stroke="transparent" stroke-width="18" style="cursor:move"/><path d="${d}" fill="none" stroke="${L.c}" stroke-width="${L.w}" stroke-linecap="round" pointer-events="none"/>`;
- if(L.t!=="curve")g+=`<text x="${P+(A[0]+B[0])/2*S}" y="${P+(A[1]+B[1])/2*S-8}" text-anchor="middle" font-size="12" fill="${mut}" stroke="${st2.getPropertyValue("--bg")}" stroke-width="3" paint-order="stroke" pointer-events="none">${f(Math.hypot(A[0]-B[0],A[1]-B[1]))} m</text>`;
- g+=`</g>`});
- if(selL>=0&&st.l[selL]){const L=st.l[selL];g+=`<g data-l="${selL}">`;
+  g+=`<g data-l="${i}"><path d="${d}" fill="none" stroke="transparent" stroke-width="18" style="cursor:move"/><path d="${d}" fill="none" stroke="${L.c}" stroke-width="${L.w}" stroke-linecap="round" pointer-events="none"/>`;
+  if(L.t!=="curve")g+=`<text x="${P+(A[0]+B[0])/2*S}" y="${P+(A[1]+B[1])/2*S-8}" text-anchor="middle" font-size="12" fill="${mut}" stroke="${bg}" stroke-width="3" paint-order="stroke" pointer-events="none">${f(Math.hypot(A[0]-B[0],A[1]-B[1]))} m</text>`;
+  g+=`</g>`});
+
+ if(!forExport&&selL>=0&&st.l[selL]){const L=st.l[selL];g+=`<g data-l="${selL}">`;
   if(L.t==="curve")g+=`<polyline points="${P+L.a[0]*S},${P+L.a[1]*S} ${P+L.q[0]*S},${P+L.q[1]*S} ${P+L.b[0]*S},${P+L.b[1]*S}" fill="none" stroke="${ac}" stroke-dasharray="4 4" pointer-events="none"/><rect class="lh" data-p="q" x="${P+L.q[0]*S-5}" y="${P+L.q[1]*S-5}" width="10" height="10" fill="#fff" stroke="${ac}" stroke-width="3"/>`;
   ["a","b"].forEach(k=>g+=`<circle class="lh" data-p="${k}" cx="${P+L[k][0]*S}" cy="${P+L[k][1]*S}" r="6.5" fill="#fff" stroke="${ac}" stroke-width="3"/>`);g+=`</g>`}
- if(drag&&drag.m==="new"){const gs=`fill="none" stroke="${ac}" stroke-width="2" stroke-dasharray="6 4" pointer-events="none"`;
+
+ if(!forExport&&drag&&drag.m==="new"){const gs=`fill="none" stroke="${ac}" stroke-width="2" stroke-dasharray="6 4" pointer-events="none"`;
   g+=tool==="line"||tool==="curve"?`<line x1="${P+drag.sx*S}" y1="${P+drag.sy*S}" x2="${P+drag.ex*S}" y2="${P+drag.ey*S}" ${gs}/>`:`<rect x="${P+Math.min(drag.sx,drag.ex)*S}" y="${P+Math.min(drag.sy,drag.ey)*S}" width="${Math.abs(drag.ex-drag.sx)*S}" height="${Math.abs(drag.ey-drag.sy)*S}" ${gs}/>`}
+
  const sb=st.b[sel];
- if(sb&&!sb.k&&selL<0){const x=P+sb.x*S,y=P+sb.y*S,w=sb.w*S,h=sb.h*S,cu={nw:"nwse",se:"nwse",ne:"nesw",sw:"nesw",n:"ns",s:"ns",e:"ew",w:"ew"};
-  g+=`<g data-i="${sel}">`;
+ if(!forExport&&sb&&!sb.k&&selL<0){
+  const x=P+sb.x*S,y=P+sb.y*S,w=sb.w*S,h=sb.h*S,cx=x+w/2,cy=y+h/2,ang=sb.r||0;
+  const cu={nw:"nwse",se:"nwse",ne:"nesw",sw:"nesw",n:"ns",s:"ns",e:"ew",w:"ew"};
+  g+=`<g data-i="${sel}"${ang?` transform="rotate(${ang} ${cx} ${cy})"`:""}>`;
+  g+=`<line x1="${cx}" y1="${y}" x2="${cx}" y2="${y-22}" stroke="${ac}" stroke-width="1.5"/>`;
+  g+=`<circle class="rot" cx="${cx}" cy="${y-24}" r="6.5" fill="#fff" stroke="${ac}" stroke-width="2" style="cursor:grab"/>`;
   [["nw",x,y],["n",x+w/2,y],["ne",x+w,y],["e",x+w,y+h/2],["se",x+w,y+h],["s",x+w/2,y+h],["sw",x,y+h],["w",x,y+h/2]].forEach(([k,hx,hy])=>{
    const c=k.length===2,v=k==="n"||k==="s";
    g+=c?`<circle class="rz" data-h="${k}" cx="${hx}" cy="${hy}" r="6.5" fill="#fff" stroke="${ac}" stroke-width="2" style="cursor:${cu[k]}-resize"/>`
    :`<rect class="rz" data-h="${k}" x="${hx-(v?9:3)}" y="${hy-(v?3:9)}" width="${v?18:6}" height="${v?6:18}" rx="3" fill="#fff" stroke="${ac}" stroke-width="1.5" style="cursor:${cu[k]}-resize"/>`});
-  g+=`</g>`}
+  g+=`</g>`;
+ }
+ if(forExport)return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vw} ${vh}" width="${vw*2}" height="${vh*2}" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">${g}</svg>`;
  cv.innerHTML=g;
- let tot=0;
- $("ls").innerHTML=st.b.map((b,i)=>{tot+=ar(b);return`<div class="${i===sel?"on":""}" data-i="${i}"><i class="dot" style="background:${b.c}"></i><b>${esc(b.n)}</b><span>${f(ar(b))} m²</span></div>`}).join("");
- $("tot").innerHTML=`Tổng các khối: <b style="color:var(--tx)">${f(tot)} m²</b><br>Diện tích đất: ${f(gm.area)} m² · Còn trống: ${f(gm.area-tot)} m²`;
+
+ let tot=0,built=0;
+ $("ls").innerHTML=st.b.map((b,i)=>{const a=ar(b);tot+=a;if(!b.ex)built+=a;
+  return`<div class="${i===sel?"on":""}" data-i="${i}"><i class="dot" style="background:${b.c}"></i><b>${esc(b.n)}${b.ex?" <small style='color:var(--mut)'>(sân/trống)</small>":""}</b><span>${f(a)} m²</span></div>`}).join("");
+ const dens=gm.area>0?(built/gm.area*100):0;
+ $("tot").innerHTML=`Tổng các khối: <b style="color:var(--tx)">${f(tot)} m²</b>`+
+  (built!==tot?`<br>Diện tích xây dựng: <b style="color:var(--tx)">${f(built)} m²</b>`:"")+
+  `<br>Diện tích đất: ${f(gm.area)} m² · Còn trống: ${f(gm.area-tot)} m²`+
+  `<br>Mật độ xây dựng: <b style="color:var(--ac)">${f(dens)}%</b>`;
 }
+
 function fill(){
  const b=st.b[sel];$("ed").style.display=selL<0?"":"none";$("edl").style.display=selL>=0?"":"none";
  if(selL>=0){const L=st.l[selL];if(L){$("lc").value=L.c;$("lw").value=L.w}return}
- $("ed").style.opacity=b?1:.4;["n","w","h","x","y","c","dg"].forEach(i=>$(i).disabled=!b);if(!b)return;
- $("n").value=b.n;$("w").value=+b.w.toFixed(2);$("h").value=+b.h.toFixed(2);$("x").value=+b.x.toFixed(2);$("y").value=+b.y.toFixed(2);$("c").value=b.c;$("dg").value=+Math.hypot(b.w,b.h).toFixed(2);
- ["w","h","x","y","dg"].forEach(i=>$(i).disabled=!!b.k);$("lk").textContent=b.k?"🔓 Mở khoá":"🔒 Khoá";
+ $("ed").style.opacity=b?1:.4;
+ const ids=["n","w","h","x","y","dg","rot","c","dash","ex","lk","lup","ldn","dup","del"];
+ if(!b){ids.forEach(i=>$(i).disabled=true);return}
+ ids.forEach(i=>$(i).disabled=false);
+ $("n").value=b.n;$("w").value=+b.w.toFixed(2);$("h").value=+b.h.toFixed(2);$("x").value=+b.x.toFixed(2);$("y").value=+b.y.toFixed(2);
+ $("rot").value=+(b.r||0).toFixed(1);$("c").value=b.c;$("dg").value=+Math.hypot(b.w,b.h).toFixed(2);
+ $("dash").checked=!!b.dash;$("ex").checked=!!b.ex;
+ ["w","h","x","y","dg","rot"].forEach(i=>$(i).disabled=!!b.k);
+ $("lk").textContent=b.k?"🔓":"🔒";
+ $("lup").disabled=sel>=st.b.length-1;$("ldn").disabled=sel<=0;
 }
 function all(){draw();fill();save()}
 function pt(e){const cv=$("cv"),p=cv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(cv.getScreenCTM().inverse());return{x:(q.x-P)/S,y:(q.y-P)/S}}
 const sn=v=>{const s=parseFloat($("step").value);return $("snap").checked&&s>0?+(Math.round(v/s)*s).toFixed(4):v};
+
+function snapEdge(val,targets){
+ if(!$("snap").checked)return val;
+ let best=val,minD=0.12;
+ for(const t of targets){const d=Math.abs(val-t);if(d<minD){minD=d;best=t}}
+ return best;
+}
+function toLocal(p,c,rad){const dx=p.x-c.x,dy=p.y-c.y,cs=Math.cos(rad),si=Math.sin(rad);return{x:dx*cs+dy*si,y:-dx*si+dy*cs}}
+function toWorld(l,c,rad){const cs=Math.cos(rad),si=Math.sin(rad);return{x:c.x+l.x*cs-l.y*si,y:c.y+l.x*si+l.y*cs}}
+
 $("cv").addEventListener("pointerdown",e=>{
- if(tool!=="sel"){const p=pt(e);drag={m:"new",sx:sn(p.x),sy:sn(p.y),ex:sn(p.x),ey:sn(p.y)};$("cv").setPointerCapture(e.pointerId);return}
- const lh=e.target.closest("[data-l]");if(lh){selL=+lh.dataset.l;const p=pt(e);drag={m:"l",h:e.target.dataset.p||"m",sx:p.x,sy:p.y,o:JSON.parse(JSON.stringify(st.l[selL]))};$("cv").setPointerCapture(e.pointerId);all();return}
- const g=e.target.closest("g[data-i]");if(!g){sel=-1;selL=-1;all();return}
+ if(tool!=="sel"){const p=pt(e);drag={m:"new",before:snapState(),sx:sn(p.x),sy:sn(p.y),ex:sn(p.x),ey:sn(p.y)};$("cv").setPointerCapture(e.pointerId);return}
+ const lh=e.target.closest("[data-l]");if(lh){selL=+lh.dataset.l;const p=pt(e);drag={m:"l",before:snapState(),h:e.target.dataset.p||"m",sx:p.x,sy:p.y,o:JSON.parse(JSON.stringify(st.l[selL]))};$("cv").setPointerCapture(e.pointerId);all();return}
+ const g=e.target.closest("g[data-i]");if(!g){sel=-1;selL=-1;drag=null;all();return}
  sel=+g.dataset.i;selL=-1;const b=st.b[sel],p=pt(e);if(b.k){drag=null;all();return}
- drag={m:e.target.classList.contains("rz")?"r":"m",hd:e.target.dataset.h||"",ox:p.x-b.x,oy:p.y-b.y,sx:p.x,sy:p.y,x:b.x,y:b.y,w:b.w,h:b.h};
+ const c0={x:b.x+b.w/2,y:b.y+b.h/2},rad=(b.r||0)*Math.PI/180;
+ const mode=e.target.classList.contains("rot")?"rot":e.target.classList.contains("rz")?"r":"m";
+ drag={m:mode,before:snapState(),hd:e.target.dataset.h||"",ox:p.x-b.x,oy:p.y-b.y,sx:p.x,sy:p.y,x:b.x,y:b.y,w:b.w,h:b.h,r:b.r||0,c0,rad,sp:toLocal(p,c0,rad)};
  $("cv").setPointerCapture(e.pointerId);all();
 });
+
 $("cv").addEventListener("pointermove",e=>{
  if(!drag)return;const b=st.b[sel],p=pt(e);
  if(drag.m==="new"){drag.ex=sn(p.x);drag.ey=sn(p.y);draw();return}
  if(drag.m==="l"){moveL(p);all();return}
- if(drag.m==="m"){b.x=Math.max(0,sn(p.x-drag.ox));b.y=Math.max(0,sn(p.y-drag.oy))}
- else{const k=drag.hd,dx=p.x-drag.sx,dy=p.y-drag.sy,mn=0.1;
-  let L=drag.x,T=drag.y,R=drag.x+drag.w,B=drag.y+drag.h;
-  if(k.includes("e"))R=Math.max(L+mn,sn(R+dx));
-  if(k.includes("w"))L=Math.min(R-mn,Math.max(0,sn(L+dx)));
-  if(k.includes("s"))B=Math.max(T+mn,sn(B+dy));
-  if(k.includes("n"))T=Math.min(B-mn,Math.max(0,sn(T+dy)));
-  if(k.length===2&&$("ratio").checked){const s=Math.max((R-L)/drag.w,(B-T)/drag.h),nw=drag.w*s,nh=drag.h*s;
-   if(k.includes("e"))R=L+nw;else L=R-nw;if(k.includes("s"))B=T+nh;else T=B-nh}
-  b.x=L;b.y=T;b.w=R-L;b.h=B-T}
+ if(drag.m==="rot"){
+  let deg=Math.atan2(p.y-drag.c0.y,p.x-drag.c0.x)*180/Math.PI+90;
+  while(deg>180)deg-=360;while(deg<=-180)deg+=360;
+  if(e.shiftKey)deg=Math.round(deg/15)*15;
+  else if($("snap").checked)deg=Math.round(deg);
+  else deg=Math.round(deg*10)/10;
+  b.r=deg;all();return;
+ }
+ if(drag.m==="m"){
+  let nx=sn(p.x-drag.ox),ny=sn(p.y-drag.oy);
+  if(!(b.r%360)){
+   const gm=geo(),xs=[0,gm.W],ys=[0,gm.D];
+   st.b.forEach((ob,oi)=>{if(oi!==sel&&!(ob.r%360)){xs.push(ob.x,ob.x+ob.w);ys.push(ob.y,ob.y+ob.h)}});
+   const sxL=snapEdge(nx,xs),sxR=snapEdge(nx+b.w,xs)-b.w;
+   nx=Math.abs(sxL-nx)<=Math.abs(sxR-nx)?sxL:sxR;
+   const syT=snapEdge(ny,ys),syB=snapEdge(ny+b.h,ys)-b.h;
+   ny=Math.abs(syT-ny)<=Math.abs(syB-ny)?syT:syB;
+  }
+  b.x=Math.max(0,nx);b.y=Math.max(0,ny);
+ }else{
+  const k=drag.hd,cp=toLocal(p,drag.c0,drag.rad),dlx=cp.x-drag.sp.x,dly=cp.y-drag.sp.y,mn=0.1;
+  let L=-drag.w/2,R=drag.w/2,T=-drag.h/2,B=drag.h/2;
+  if(k.includes("e"))R=L+Math.max(mn,sn(drag.w+dlx));
+  if(k.includes("w"))L=R-Math.max(mn,sn(drag.w-dlx));
+  if(k.includes("s"))B=T+Math.max(mn,sn(drag.h+dly));
+  if(k.includes("n"))T=B-Math.max(mn,sn(drag.h-dly));
+  if(k.length===2&&$("ratio").checked){
+   const s=Math.max((R-L)/drag.w,(B-T)/drag.h),nw=drag.w*s,nh=drag.h*s;
+   if(k.includes("e"))R=L+nw;else L=R-nw;
+   if(k.includes("s"))B=T+nh;else T=B-nh;
+  }
+  const nw=R-L,nh=B-T,nc=toWorld({x:(L+R)/2,y:(T+B)/2},drag.c0,drag.rad);
+  b.w=nw;b.h=nh;b.x=nc.x-nw/2;b.y=nc.y-nh/2;
+ }
  all();
 });
-["pointerup","pointercancel"].forEach(t=>$("cv").addEventListener(t,()=>{if(drag&&drag.m==="new")mk(drag);drag=null}));
+["pointerup","pointercancel"].forEach(t=>$("cv").addEventListener(t,()=>{
+ if(!drag)return;
+ const bef=drag.before;
+ if(drag.m==="new")mk(drag);
+ drag=null;pushHist(bef);
+}));
+
+document.addEventListener("focusin",e=>{if(e.target.matches("input,select"))focusSnap=snapState()});
+document.addEventListener("change",e=>{if(e.target.matches("input,select")&&focusSnap){pushHist(focusSnap);focusSnap=""}});
+
 $("ls").addEventListener("click",e=>{const d=e.target.closest("[data-i]");if(d){sel=+d.dataset.i;selL=-1;all()}});
-[["n","n"],["w","w"],["h","h"],["x","x"],["y","y"],["c","c"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{
+[["n","n"],["w","w"],["h","h"],["x","x"],["y","y"],["rot","r"],["c","c"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{
  const b=st.b[sel];if(!b)return;const v=e.target.value;
- if(k==="n"||k==="c")b[k]=v;else{const n=parseFloat(v);if(isNaN(n))return;b[k]=(k==="w"||k==="h")?Math.max(0.1,n):Math.max(0,n)}
+ if(k==="n"||k==="c")b[k]=v;else{const n=parseFloat(v);if(isNaN(n))return;b[k]=(k==="w"||k==="h")?Math.max(0.1,n):(k==="r"?n:Math.max(0,n))}
  draw();save();if(k==="w"||k==="h")$("dg").value=+Math.hypot(b.w,b.h).toFixed(2);
 }));
+$("dash").addEventListener("change",e=>{const b=st.b[sel];if(b){b.dash=e.target.checked;all()}});
+$("ex").addEventListener("change",e=>{const b=st.b[sel];if(b){b.ex=e.target.checked;all()}});
+
 function byDiag(o,wk,hk,L){const lk=$("lock").value,w=o[wk],h=o[hk];
  if(lk==="r"){const k=L/Math.hypot(w,h);o[wk]=w*k;o[hk]=h*k;return true}
  if(lk==="w"){if(L<=w)return false;o[hk]=Math.sqrt(L*L-w*w);return true}
@@ -234,18 +353,29 @@ function lotFill(){$("W").value=+st.W.toFixed(2);$("D").value=+st.D.toFixed(2);$
  ["a","b","c","d","e"].forEach(k=>$("q"+k).value=+st.q[k].toFixed(2));
  $("rectF").style.display=st.mode==="rect"?"":"none";$("quadF").style.display=st.mode==="quad"?"":"none";$("mode").value=st.mode}
 ["W","D"].forEach(id=>$(id).addEventListener("input",e=>{const n=parseFloat(e.target.value);if(n>=1){st[id]=n;$("L").value=+Math.hypot(st.W,st.D).toFixed(2);draw();save()}}));
+$("swapLot").addEventListener("click",()=>{const before=snapState(),v=st.W;st.W=st.D;st.D=v;$("W").value=+st.W.toFixed(2);$("D").value=+st.D.toFixed(2);$("L").value=+Math.hypot(st.W,st.D).toFixed(2);pushHist(before);draw();save()});
 $("L").addEventListener("input",e=>{const n=parseFloat(e.target.value);if(n>1&&byDiag(st,"W","D",n)){$("W").value=+st.W.toFixed(2);$("D").value=+st.D.toFixed(2);draw();save()}});
 ["a","b","c","d","e"].forEach(k=>$("q"+k).addEventListener("input",e=>{const n=parseFloat(e.target.value);if(n>0){st.q[k]=n;draw();save()}}));
 $("mode").addEventListener("change",e=>{st.mode=e.target.value;if(st.mode==="quad")st.q={a:st.W,b:st.D,c:st.W,d:st.D,e:Math.hypot(st.W,st.D)};lotFill();draw();save()});
 $("dg").addEventListener("input",e=>{const n=parseFloat(e.target.value),b=st.b[sel];if(b&&n>0.1&&byDiag(b,"w","h",n)){$("w").value=+b.w.toFixed(2);$("h").value=+b.h.toFixed(2);draw();save()}});
-$("add").onclick=()=>{selL=-1;st.b.push({n:"Khu vực "+(st.b.length+1),x:0,y:0,w:3,h:3,c:PAL[st.b.length%PAL.length]});sel=st.b.length-1;all()};
-$("dup").onclick=()=>{const b=st.b[sel];if(!b)return;st.b.push({...b,k:false,n:b.n+" (bản sao)",x:b.x+0.5,y:b.y+0.5});sel=st.b.length-1;all()};
-$("del").onclick=()=>{if(sel<0||!st.b[sel])return;st.b.splice(sel,1);sel=Math.max(0,Math.min(sel,st.b.length-1));all()};
+$("swapBlock").addEventListener("click",()=>{const b=st.b[sel];if(!b||b.k)return;const before=snapState(),cx=b.x+b.w/2,cy=b.y+b.h/2,v=b.w;b.w=b.h;b.h=v;b.x=cx-b.w/2;b.y=cy-b.h/2;pushHist(before);fill();draw();save()});
+
+$("add").onclick=()=>{commit();selL=-1;st.b.push({n:"Khu vực "+(st.b.length+1),x:0,y:0,w:3,h:3,r:0,c:PAL[st.b.length%PAL.length]});sel=st.b.length-1;all()};
+function dupSel(){const b=st.b[sel];if(!b)return;commit();st.b.push({...b,k:false,n:b.n+" (bản sao)",x:b.x+0.5,y:b.y+0.5});sel=st.b.length-1;all()}
+$("dup").onclick=dupSel;
+function delSel(){
+ if(selL>=0&&st.l[selL]){commit();st.l.splice(selL,1);selL=-1;all();return}
+ if(!st.b.length||sel<0)return;commit();st.b.splice(sel,1);sel=st.b.length?Math.max(0,Math.min(sel,st.b.length-1)):-1;all();
+}
+$("del").onclick=delSel;
+$("lup").onclick=()=>{if(sel>=0&&sel<st.b.length-1){commit();[st.b[sel],st.b[sel+1]]=[st.b[sel+1],st.b[sel]];sel++;all()}};
+$("ldn").onclick=()=>{if(sel>0){commit();[st.b[sel],st.b[sel-1]]=[st.b[sel-1],st.b[sel]];sel--;all()}};
 $("sw").innerHTML=PAL.map(c=>`<i data-c="${c}" style="background:${c}"></i>`).join("");
-$("sw").addEventListener("click",e=>{const c=e.target.dataset.c,b=st.b[sel];if(c&&b){b.c=c;all()}});
-$("lk").onclick=()=>{const b=st.b[sel];if(b){b.k=!b.k;all()}};
+$("sw").addEventListener("click",e=>{const c=e.target.dataset.c,b=st.b[sel];if(c&&b){commit();b.c=c;all()}});
+$("lk").onclick=()=>{const b=st.b[sel];if(b){commit();b.k=!b.k;all()}};
+
 function moveL(p){const L=st.l[selL],o=drag.o;if(drag.h==="m"){const dx=sn(p.x-drag.sx),dy=sn(p.y-drag.sy);["a","b","q"].forEach(k=>{if(o[k])L[k]=[o[k][0]+dx,o[k][1]+dy]})}else L[drag.h]=[sn(p.x),sn(p.y)]}
-function setTool(t){tool=t;document.querySelectorAll("#tools button").forEach(b=>b.classList.toggle("p",b.dataset.t===t));$("cv").style.cursor=t==="sel"?"":"crosshair"}
+function setTool(t){tool=t;document.querySelectorAll("#tools button[data-t]").forEach(b=>b.classList.toggle("p",b.dataset.t===t));$("cv").style.cursor=t==="sel"?"":"crosshair"}
 $("tools").addEventListener("click",e=>{const t=e.target.dataset.t;if(t)setTool(t)});
 function mk(d){const sx=d.sx,sy=d.sy;
  if(tool==="line"||tool==="curve"){let ex=d.ex,ey=d.ey;if(Math.hypot(ex-sx,ey-sy)<0.2){ex=sx+3;ey=sy}
@@ -254,22 +384,50 @@ function mk(d){const sx=d.sx,sy=d.sy;
   st.l.push(L);selL=st.l.length-1}
  else{let x=Math.min(sx,d.ex),y=Math.min(sy,d.ey),w=Math.abs(d.ex-sx),h=Math.abs(d.ey-sy);if(w<0.3||h<0.3){x=sx;y=sy;w=3;h=3}
   const nm={rect:"Khu vực",ellipse:"Hình tròn",tri:"Tam giác"}[tool];
-  st.b.push({t:tool,n:nm+" "+(st.b.length+1),x:Math.max(0,x),y:Math.max(0,y),w,h,c:PAL[st.b.length%PAL.length]});sel=st.b.length-1;selL=-1}
+  st.b.push({t:tool,n:nm+" "+(st.b.length+1),x:Math.max(0,x),y:Math.max(0,y),w,h,r:0,c:PAL[st.b.length%PAL.length]});sel=st.b.length-1;selL=-1}
  setTool("sel");all()}
 $("lc").addEventListener("input",e=>{if(selL>=0){st.l[selL].c=e.target.value;draw();save()}});
 $("lw").addEventListener("input",e=>{const n=parseFloat(e.target.value);if(selL>=0&&n>0){st.l[selL].w=Math.min(12,n);draw();save()}});
-$("ldel").onclick=()=>{if(selL>=0){st.l.splice(selL,1);selL=-1;all()}};
+$("ldel").onclick=delSel;
+
+function dlBlob(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$("expsvg").onclick=()=>{const s=draw(true);dlBlob(new Blob([s],{type:"image/svg+xml;charset=utf-8"}),(st.pn||"so-do-khoi")+".svg")};
+$("exppng").onclick=()=>{
+ const s=draw(true),img=new Image(),url=URL.createObjectURL(new Blob([s],{type:"image/svg+xml;charset=utf-8"}));
+ img.onload=()=>{const c=document.createElement("canvas");c.width=img.width;c.height=img.height;c.getContext("2d").drawImage(img,0,0);URL.revokeObjectURL(url);
+  c.toBlob(b=>{if(b)dlBlob(b,(st.pn||"so-do-khoi")+".png")},"image/png")};
+ img.src=url;
+};
+
+document.addEventListener("keydown",e=>{
+ if(e.target.matches("input,textarea,select"))return;
+ const mod=e.ctrlKey||e.metaKey;
+ if(mod&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redo():undo();return}
+ if(mod&&e.key.toLowerCase()==="y"){e.preventDefault();redo();return}
+ if(mod&&e.key.toLowerCase()==="d"){e.preventDefault();dupSel();return}
+ if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();delSel();return}
+ if(e.key==="Escape"){setTool("sel");selL=-1;all();return}
+ const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+ if(dirs[e.key]&&sel>=0&&st.b[sel]&&!st.b[sel].k&&selL<0){
+  e.preventDefault();commit();
+  const stp=e.shiftKey?0.01:(parseFloat($("step").value)||0.05);
+  st.b[sel].x=Math.max(0,+(st.b[sel].x+dirs[e.key][0]*stp).toFixed(4));
+  st.b[sel].y=Math.max(0,+(st.b[sel].y+dirs[e.key][1]*stp).toFixed(4));
+  all();
+ }
+});
+
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 function listPlans(){$("pl").innerHTML=plans().map(p=>`<div class="${p.id===st.pid?"on":""}" data-p="${p.id}"><b>${esc(p.name)}</b><button data-x="${p.id}">✕</button></div>`).join("")}
 function ensurePlan(){st.l=st.l||[];const a=plans();if(!st.pid||!a.some(p=>p.id===st.pid)){st.pid=st.pid||nid();st.pn=st.pn||"Phương án "+(a.length+1);a.unshift({id:st.pid,name:st.pn,ts:Date.now(),d:pdata()});putPlans(a)}}
-function openPlan(id){const r=plans().find(p=>p.id===id);if(!r)return;st=Object.assign({mode:"rect",W:8,D:12,q:{a:8,b:12,c:8,d:12,e:14.42},l:[]},JSON.parse(JSON.stringify(r.d)),{pid:r.id,pn:r.name});sel=0;selL=-1;undo=[];redo=[];prevJ=JSON.stringify(pdata());uiH();$("pn").value=r.name;lotFill();all();listPlans()}
+function openPlan(id){const r=plans().find(p=>p.id===id);if(!r)return;st=Object.assign({mode:"rect",W:8,D:12,q:{a:8,b:12,c:8,d:12,e:14.42},b:[],l:[]},JSON.parse(JSON.stringify(r.d)),{pid:r.id,pn:r.name});sel=st.b.length?0:-1;selL=-1;hist=[];redoSt=[];updHistBtn();$("pn").value=r.name;lotFill();all();listPlans()}
 function newPlan(cp){const a=plans(),o=cp?pdata():{mode:st.mode,W:st.W,D:st.D,q:{...st.q},b:[],l:[]},id=nid();a.unshift({id,name:cp?st.pn+" (bản sao)":"Phương án "+(a.length+1),ts:Date.now(),d:o});putPlans(a);openPlan(id)}
 $("pnew").onclick=()=>newPlan(false);$("pdup").onclick=()=>newPlan(true);
 $("pn").addEventListener("input",e=>{const a=plans(),r=a.find(p=>p.id===st.pid);if(r){r.name=e.target.value||"Không tên";putPlans(a);st.pn=r.name;listPlans()}});
 $("pl").addEventListener("click",e=>{const x=e.target.dataset.x;
  if(x){if(armed===x){const a=plans().filter(p=>p.id!==x);putPlans(a);armed="";if(x===st.pid){if(a.length)openPlan(a[0].id);else newPlan(false)}else listPlans()}else{armed=x;e.target.textContent="Xoá?"}return}
  armed="";const d=e.target.closest("[data-p]");if(d)openPlan(d.dataset.p)});
-$("pexp").onclick=()=>{save();const b=new Blob([JSON.stringify({v:1,plans:plans()})],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="phuong-an-so-do-khoi.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$("pmsg").textContent="Đã xuất "+plans().length+" phương án (xem trong thư mục Tải xuống)."};
+$("pexp").onclick=()=>{save();dlBlob(new Blob([JSON.stringify({v:1,plans:plans()})],{type:"application/json"}),"phuong-an-so-do-khoi.json");$("pmsg").textContent="Đã xuất "+plans().length+" phương án."};
 $("pimp").onclick=()=>$("pf").click();
 $("pf").addEventListener("change",e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();
  r.onload=()=>{try{const o=JSON.parse(r.result),inc=Array.isArray(o)?o:o.plans;if(!Array.isArray(inc))throw 0;const a=plans();let n=0;
@@ -280,13 +438,5 @@ function setTheme(t){const r=document.documentElement;if(t==="light"||t==="dark"
 let t0="auto";try{t0=localStorage.getItem("sdt")||"auto"}catch(e){}
 $("th").onchange=e=>setTheme(e.target.value);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>draw());
-$("bu").onclick=doUndo;$("br").onclick=doRedo;
-document.addEventListener("keydown",e=>{
- if((e.ctrlKey||e.metaKey)&&!e.altKey){const k=e.key.toLowerCase(),ty=e.target.type;if(!(e.target.tagName==="TEXTAREA"||ty==="text"||ty==="number")){if(k==="z"){e.preventDefault();e.shiftKey?doRedo():doUndo();return}if(k==="y"){e.preventDefault();doRedo();return}}}
- const t=e.target.tagName;if(t==="INPUT"||t==="SELECT"||t==="TEXTAREA")return;
- if(e.key==="Escape"){sel=-1;selL=-1;setTool("sel");all();return}
- if(e.key!=="Delete"&&e.key!=="Backspace")return;
- if(selL>=0&&st.l[selL]){e.preventDefault();st.l.splice(selL,1);selL=-1;all()}
- else if(sel>=0&&st.b[sel]&&!st.b[sel].k){e.preventDefault();st.b.splice(sel,1);sel=-1;all()}});
 lotFill();ensurePlan();setTheme(t0);all();listPlans();$("pn").value=st.pn||"";
 </script></body></html>
