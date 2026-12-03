@@ -6,85 +6,99 @@
 :root{--bg:#f4f5f7;--card:#fff;--tx:#1d2330;--mut:#6b7385;--bd:#d9dde5;--ac:#2f6fed;--grid:#e6e9ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1d222b;--tx:#e8ebf1;--mut:#9aa3b5;--bd:#333b49;--ac:#6b9bff;--grid:#2a303b}}
 :root[data-theme="dark"]{--bg:#14171d;--card:#1d222b;--tx:#e8ebf1;--mut:#9aa3b5;--bd:#333b49;--ac:#6b9bff;--grid:#2a303b}
-*{box-sizing:border-box}html,body{margin:0}
+*{box-sizing:border-box}html,body{margin:0}[hidden]{display:none!important}
 body{background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{display:grid;grid-template-columns:1fr 330px;gap:12px;padding:12px;max-width:1240px;margin:0 auto}
-@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--bd)}
+.top h1{flex:1;font-size:16px;margin:0}.top select{width:auto}
+.app{display:grid;grid-template-columns:68px minmax(0,1fr) 350px;gap:12px;padding:12px;max-width:1500px;margin:0 auto;align-items:start}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
-h1{font-size:17px;margin:0 0 8px}h2{font-size:14px;margin:0 0 8px}
+h2{font-size:14px;margin:0 0 8px}
+.rail{position:sticky;top:62px;display:flex;flex-direction:column;gap:6px;padding:6px}
+.rail button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px;font-size:11px;border-radius:10px}
+.rail button i{font-style:normal;font-size:20px;line-height:1.1}
+.rail .sep{width:auto;height:1px;margin:2px 4px}
+.side{position:sticky;top:62px;max-height:calc(100vh - 74px);overflow:auto}
+.tabs{display:flex;margin:-4px -4px 10px;border-bottom:1px solid var(--bd);position:sticky;top:-12px;background:var(--card);z-index:2}
+.tabs button{flex:1;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:9px 4px;font-size:13px}
+.tabs button.on{border-color:var(--ac);color:var(--ac);font-weight:600}
 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:end;margin-bottom:8px}
 label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:2px;flex:1;min-width:66px}
-label.chk{flex:0 0 auto;flex-direction:row;align-items:center;gap:5px;color:var(--tx);cursor:pointer;user-select:none}
+label.chk{flex:0 0 auto;flex-direction:row;align-items:center;gap:6px;color:var(--tx);cursor:pointer;user-select:none;min-height:34px}
 select,input[type=text],input[type=number]{width:100%;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
 input[type=color]{width:100%;height:33px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);padding:2px;cursor:pointer}
-button{padding:7px 9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;cursor:pointer;white-space:nowrap}
+button{padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;cursor:pointer;white-space:nowrap}
 button:disabled{opacity:.45;cursor:not-allowed}
 button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.d{color:#d33}
 .sep{width:1px;height:24px;background:var(--bd);align-self:center;margin:0 2px}
-.sw{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.sw i{width:23px;height:23px;border-radius:6px;border:1px solid var(--bd);cursor:pointer}
-svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
-.list div{display:flex;align-items:center;gap:8px;padding:6px;border-radius:8px;cursor:pointer}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.sw i{width:26px;height:26px;border-radius:7px;border:1px solid var(--bd);cursor:pointer}
+svg{width:100%;height:auto;max-height:calc(100vh - 230px);display:block;touch-action:none;user-select:none}
+.list div{display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:8px;cursor:pointer}
 .list div.on{background:var(--bg);outline:1px solid var(--ac)}
 .list b{flex:1;font-weight:500}.list span{color:var(--mut);font-size:13px}.dot{width:14px;height:14px;border-radius:4px;border:1px solid var(--bd);flex-shrink:0}
 .tot{border-top:1px solid var(--bd);margin-top:6px;padding-top:8px;color:var(--mut);line-height:1.6}
 .hint{color:var(--mut);font-size:12px;margin-top:6px;line-height:1.45}.list button{padding:2px 8px}
+details summary{cursor:pointer;font-weight:600;font-size:13px;padding:2px 0}details[open] summary{margin-bottom:8px}
+#th2{font-size:13px;margin:8px 0 0;padding:7px 10px;background:var(--bg);border-radius:8px}
+#penbar{display:flex;gap:6px;margin-top:8px}#penbar button{flex:1;min-height:42px}
+.stage .card+.card{margin-top:10px}
+@media(max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr);padding:8px;gap:8px;padding-bottom:88px}
+ .rail{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:30;flex-direction:row;overflow-x:auto;border-radius:0;border-width:1px 0 0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:4px}
+ .rail button{flex:1 0 54px;min-height:50px}.rail .sep{width:1px;height:auto;margin:4px 2px}
+ .side{position:static;max-height:none;overflow:visible}.tabs{top:-12px}
+ svg{max-height:62vh}
+ input,select{font-size:16px!important}button{min-height:40px}
+ .sw i{width:34px;height:34px}.top{padding:8px 10px}
+}
+#pv{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px}
+.pvc{background:var(--card);border:1px solid var(--bd);border-radius:12px;max-width:960px;width:100%;max-height:100%;display:flex;flex-direction:column;padding:10px;gap:8px;margin:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.pvh{display:flex;justify-content:space-between;align-items:center;gap:8px}.pvh .hint{flex:1;min-width:0;overflow-wrap:anywhere}
+.pvb{overflow:auto;background:#8884;border-radius:8px;padding:8px;text-align:center;min-height:0}
+.pvb img{max-width:100%;max-height:70vh;background:#fff;box-shadow:0 2px 12px #0004}
 </style></head><body>
-<div class="wrap">
-<div>
+<header class="top"><h1>Sơ đồ khối mặt bằng</h1><select id="th"><option value="auto">Theo thiết bị</option><option value="light">☀ Sáng</option><option value="dark">🌙 Tối</option></select></header>
+<div class="app">
+<nav class="card rail" id="tools" aria-label="Công cụ">
+ <button data-t="sel" class="p" title="Chọn / di chuyển"><i>☝</i>Chọn</button>
+ <button data-t="rect" title="Vẽ khối chữ nhật"><i>▭</i>Khối</button>
+ <button data-t="ellipse" title="Vẽ hình tròn"><i>◯</i>Tròn</button>
+ <button data-t="tri" title="Vẽ tam giác"><i>△</i>Tam giác</button>
+ <button data-t="line" title="Vẽ nét thẳng"><i>╱</i>Thẳng</button>
+ <button data-t="curve" title="Vẽ nét cong"><i>◠</i>Cong</button>
+ <span class="sep"></span>
+ <button id="undo" title="Hoàn tác (Ctrl+Z)" disabled><i>↶</i>Hoàn tác</button>
+ <button id="redo" title="Làm lại (Ctrl+Y)" disabled><i>↷</i>Làm lại</button>
+</nav>
+<main class="stage">
  <div class="card">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><h1 style="margin:0">Sơ đồ khối mặt bằng</h1><select id="th" style="width:auto"><option value="auto">Theo thiết bị</option><option value="light">☀ Sáng</option><option value="dark">🌙 Tối</option></select></div>
-  <div class="row">
-   <label>Dạng đất<select id="mode"><option value="rect">Chữ nhật</option><option value="quad">Tứ giác (4 cạnh + 1 chéo)</option></select></label>
-   <label>Khi đổi đường chéo<select id="lock"><option value="r">Giữ tỉ lệ</option><option value="w">Giữ ngang, đổi dọc</option><option value="h">Giữ dọc, đổi ngang</option></select></label>
-  </div>
-  <div class="row" id="rectF">
-   <label>Ngang (m)<input type="number" id="W" step="0.05" min="1"></label>
-   <label>Dọc (m)<input type="number" id="D" step="0.05" min="1"></label>
-   <button type="button" id="swapLot" title="Đảo ngang và dọc" style="align-self:end;white-space:nowrap">⇄ Đảo</button>
-   <label>Đường chéo (m)<input type="number" id="L" step="0.05" min="1"></label>
-  </div>
-  <div class="row" id="quadF" style="display:none">
-   <label>Cạnh dưới (m)<input type="number" id="qa" step="0.05" min="1"></label>
-   <label>Cạnh phải<input type="number" id="qb" step="0.05" min="1"></label>
-   <label>Cạnh trên<input type="number" id="qc" step="0.05" min="1"></label>
-   <label>Cạnh trái<input type="number" id="qd" step="0.05" min="1"></label>
-   <label>Chéo (trái-dưới → phải-trên)<input type="number" id="qe" step="0.05" min="1"></label>
-  </div>
-  <div class="hint" id="lerr" style="color:#d33"></div>
-  <div class="row" style="align-items:center">
-   <label class="chk"><input type="checkbox" id="snap" checked>Bám lưới &amp; mép khối</label>
-   <label style="flex:0 0 85px">Bước (m)<input type="number" id="step" value="0.05" step="0.01" min="0.01"></label>
-   <label class="chk"><input type="checkbox" id="ratio">Giữ tỉ lệ khi kéo góc</label>
-  </div>
-  <div class="row" id="tools">
-   <button data-t="sel" class="p">Chọn</button>
-   <button data-t="rect">▭ Khối</button>
-   <button data-t="ellipse">◯ Tròn</button>
-   <button data-t="tri">△ Tam giác</button>
-   <button data-t="line">╱ Thẳng</button>
-   <button data-t="curve">◠ Cong</button>
-   <span class="sep"></span>
-   <button id="undo" title="Hoàn tác (Ctrl+Z)" disabled>↶</button>
-   <button id="redo" title="Làm lại (Ctrl+Y)" disabled>↷</button>
-   <button id="exppng" title="Tải ảnh PNG độ nét cao">🖼 PNG</button>
-   <button id="expsvg" title="Tải vector SVG">📐 SVG</button>
-  </div>
+  <details id="opt"><summary>⚙ Tuỳ chọn vẽ</summary>
+   <div class="row" style="align-items:center;margin-bottom:0">
+    <label class="chk"><input type="checkbox" id="snap" checked>Bám lưới &amp; mép khối</label>
+    <label style="flex:0 0 90px">Bước (m)<input type="number" id="step" value="0.05" step="0.01" min="0.01"></label>
+    <label class="chk"><input type="checkbox" id="ratio">Giữ tỉ lệ khi kéo góc</label>
+    <label style="flex:1 1 170px">Vẽ nét thẳng / cong<select id="dm"><option value="join" selected>Ghép nhiều nét</option><option value="pen">Liền 1 nét kín (bút)</option></select></label>
+   </div>
+  </details>
   <svg id="cv"></svg>
-  <div class="hint">Kéo khối để di chuyển (tự bắt mép khối lân cận). Kéo chấm tròn trên đỉnh để xoay góc (giữ <b>Shift</b> xoay từng 15°). Phím tắt: <b>Ctrl+Z / Y</b> hoàn tác, <b>Mũi tên</b> nhích khối, <b>Ctrl+D</b> nhân đôi, <b>Delete</b> xóa.</div>
+  <div id="th2"></div>
+  <div id="penbar" hidden><button id="pbUndo">↩ Lùi 1 điểm</button><button id="pbClose" class="p">✓ Khép kín</button><button id="pbEnd">Kết thúc</button><button id="pbCancel" class="d">✕ Hủy</button></div>
  </div>
-</div>
-<div>
- <div class="card" style="margin-bottom:12px">
-  <div style="padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--bd)"><h2>Phương án</h2><label style="margin-bottom:8px">Tên phương án đang mở<input type="text" id="pn"></label><div class="row"><button id="pnew" style="flex:1">+ Phương án mới</button><button id="pdup" style="flex:1">Nhân bản</button></div><div class="row"><button id="pexp" style="flex:1">⬇ Xuất JSON</button><button id="pimp" style="flex:1">⬆ Nhập JSON</button><input type="file" id="pf" accept=".json,application/json" hidden></div><div class="hint" id="pmsg"></div>
-<div class="list" id="pl"></div><div class="hint">Tự động lưu vào trình duyệt. Bấm tên phương án để chuyển đổi.</div></div>
-  <h2>Khu vực đang chọn</h2>
+ <details class="card"><summary>Hướng dẫn &amp; phím tắt</summary>
+  <div class="hint" style="margin:0">Kéo khối để di chuyển (tự bắt mép khối lân cận). Kéo chấm tròn trên đỉnh để xoay (giữ <b>Shift</b> xoay từng 15°). Phím tắt: <b>Ctrl+Z / Y</b> hoàn tác, <b>Mũi tên</b> nhích khối, <b>Ctrl+D</b> nhân đôi, <b>Delete</b> xóa.<br>Vẽ nét: giữ <b>Shift</b> để khóa ngang/dọc. <i>Liền 1 nét</i>: bấm từng điểm (nút Cong: bấm rồi kéo để uốn đoạn vừa vẽ), bấm lại điểm đầu hoặc <b>Enter</b> để khép kín thành khối, <b>nhấp đúp</b> để kết thúc nét hở, <b>Backspace</b> lùi 1 điểm, <b>Esc</b> hủy. <i>Ghép nhiều nét</i>: các nét tự bắt vào đầu mút nhau; khi khép kín sẽ tự gộp thành khối.</div>
+ </details>
+</main>
+<aside class="card side">
+ <div class="tabs"><button data-tab="sel" class="on">Khu vực</button><button data-tab="lot">Đất</button><button data-tab="plan">Phương án</button><button data-tab="exp">Xuất</button></div>
+
+ <section class="pane" data-pane="sel">
+  <button class="p" id="add" style="width:100%;margin-bottom:10px">+ Thêm khu vực</button>
   <div id="edl" style="display:none"><div class="row"><label>Màu nét<input type="color" id="lc"></label><label>Độ dày<input type="number" id="lw" min="1" max="12" step="1"></label></div><div class="row"><button class="d" id="ldel">Xoá nét này</button></div><div class="hint">Kéo chấm tròn để đổi đầu mút, ô vuông để uốn cong, kéo thân nét để di chuyển.</div></div>
   <div id="ed">
    <label style="margin-bottom:8px">Tên<input type="text" id="n"></label>
    <div class="row">
     <label>Ngang (m)<input type="number" id="w" step="0.05" min="0.1"></label>
     <label>Dọc (m)<input type="number" id="h" step="0.05" min="0.1"></label>
-    <button type="button" id="swapBlock" title="Đảo ngang và dọc" style="align-self:end;white-space:nowrap">⇄ Đảo</button>
+    <button type="button" id="swapBlock" title="Đảo ngang và dọc">⇄</button>
     <label>Chéo (m)<input type="number" id="dg" step="0.05" min="0.1"></label>
    </div>
    <div class="row">
@@ -106,11 +120,51 @@ svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
     <button class="d" id="del" title="Xoá (Delete)">Xoá</button>
    </div>
   </div>
-  <button class="p" id="add" style="width:100%">+ Thêm khu vực</button>
- </div>
- <div class="card"><h2>Danh sách &amp; diện tích</h2><div class="list" id="ls"></div><div class="tot" id="tot"></div></div>
+  <h2 style="margin-top:12px">Danh sách &amp; diện tích</h2><div class="list" id="ls"></div><div class="tot" id="tot"></div>
+ </section>
+
+ <section class="pane" data-pane="lot" hidden>
+  <div class="row">
+   <label>Dạng đất<select id="mode"><option value="rect">Chữ nhật</option><option value="quad">Tứ giác (4 cạnh + 1 chéo)</option></select></label>
+   <label>Khi đổi đường chéo<select id="lock"><option value="r">Giữ tỉ lệ</option><option value="w">Giữ ngang, đổi dọc</option><option value="h">Giữ dọc, đổi ngang</option></select></label>
+  </div>
+  <div class="row" id="rectF">
+   <label>Ngang (m)<input type="number" id="W" step="0.05" min="1"></label>
+   <label>Dọc (m)<input type="number" id="D" step="0.05" min="1"></label>
+   <button type="button" id="swapLot" title="Đảo ngang và dọc">⇄</button>
+   <label>Đường chéo (m)<input type="number" id="L" step="0.05" min="1"></label>
+  </div>
+  <div class="row" id="quadF" style="display:none">
+   <label>Cạnh dưới (m)<input type="number" id="qa" step="0.05" min="1"></label>
+   <label>Cạnh phải (m)<input type="number" id="qb" step="0.05" min="1"></label>
+   <label>Cạnh trên (m)<input type="number" id="qc" step="0.05" min="1"></label>
+   <label>Cạnh trái (m)<input type="number" id="qd" step="0.05" min="1"></label>
+   <label>Chéo (trái-dưới → phải-trên) (m)<input type="number" id="qe" step="0.05" min="1"></label>
+  </div>
+  <div class="hint" id="lerr" style="color:#d33"></div>
+ </section>
+
+ <section class="pane" data-pane="plan" hidden>
+  <label style="margin-bottom:8px">Tên phương án đang mở<input type="text" id="pn"></label>
+  <div class="row"><button id="pnew" style="flex:1">+ Phương án mới</button><button id="pdup" style="flex:1">Nhân bản</button></div>
+  <div class="row"><button id="pexp" style="flex:1">⬇ Xuất JSON</button><button id="pimp" style="flex:1">⬆ Nhập JSON</button><input type="file" id="pf" accept=".json,application/json" hidden></div>
+  <div class="hint" id="pmsg"></div>
+  <div class="list" id="pl"></div><div class="hint">Tự động lưu vào trình duyệt. Bấm tên phương án để chuyển đổi.</div>
+ </section>
+
+ <section class="pane" data-pane="exp" hidden>
+  <div class="row"><button id="exppng" class="p" style="flex:1">🖼 Xuất PNG</button><button id="expsvg" style="flex:1">📐 Xuất SVG</button></div>
+  <div class="row">
+   <label>Khổ giấy khi xuất<select id="pp"><option value="0">Theo màn hình</option><option>A4</option><option>A3</option><option>A2</option><option>A1</option></select></label>
+   <label>Tỉ lệ in<select id="psc"><option value="0">Vừa khổ giấy (tự chọn)</option><option value="10">1:10</option><option value="20">1:20</option><option value="25">1:25</option><option value="30">1:30</option><option value="40">1:40</option><option value="50">1:50</option><option value="75">1:75</option><option value="100">1:100</option><option value="150">1:150</option><option value="200">1:200</option><option value="250">1:250</option><option value="300">1:300</option><option value="400">1:400</option><option value="500">1:500</option><option value="750">1:750</option><option value="1000">1:1000</option><option value="2000">1:2000</option><option value="custom">Tự nhập…</option></select></label>
+   <label id="pcsw" hidden>1 : <input type="number" id="pcs" min="1" step="1" value="100"></label>
+   <label>Độ nét PNG<select id="dpi"><option value="100">100 dpi</option><option value="150" selected>150 dpi</option><option value="300">300 dpi</option></select></label>
+  </div>
+  <div class="hint" id="pinfo"></div>
+ </section>
+</aside>
 </div>
-</div>
+<div id="pv" hidden><div class="pvc"><div class="pvh"><b>Xem trước ảnh xuất</b><button id="pvx" title="Đóng (Esc)">✕</button></div><div class="pvb"><img id="pvimg" alt="Xem trước"></div><div class="pvh"><span class="hint" id="pvinfo" style="margin:0"></span><button id="pvdl" class="p">⬇ Tải xuống</button></div></div></div>
 <script>
 const S=60,P=50,$=id=>document.getElementById(id);
 const PAL=["#aab6e8","#8fd3d1","#f0b3b8","#f2d3a6","#d3b3a2","#b9e0a5","#e6c9f0","#f7e58f"];
@@ -125,10 +179,14 @@ let st={mode:"rect",W:8,D:12,q:{a:8,b:12,c:8,d:12,e:14.42},b:[
 {n:"Phòng thờ",x:4.95,y:9.65,w:3.05,h:2.35,c:PAL[4]}],l:[]};
 let sel=0,drag=null,tool="sel",selL=-1,armed="",hist=[],redoSt=[],focusSnap="";
 const f=v=>(Math.round(v*100)/100).toString().replace(".",",");
-const ar=b=>b.t==="ellipse"?Math.PI*b.w*b.h/4:b.t==="tri"?b.w*b.h/2:b.w*b.h;
+const UN="m",K=1;let dim={vw:0,vh:0},pen=null;const fu=v=>f(v*K);
+const ar=b=>b.t==="path"?b.af*b.w*b.h:b.t==="ellipse"?Math.PI*b.w*b.h/4:b.t==="tri"?b.w*b.h/2:b.w*b.h;
 function shp(b,x,y,w,h,on,ac){
  const ds=b.dash?` stroke-dasharray="6 4"`:"";
  const a=`class="blk" fill="${b.c}" fill-opacity="${b.ex?".55":".85"}" stroke="${on?ac:"#555"}" stroke-width="${on?2.5:1.2}"${ds} style="cursor:move"`;
+ if(b.t==="path"){const N=b.pp.length,Q=n=>`${x+n.u*w},${y+n.v*h}`;let d="M"+Q(b.pp[0]);
+  for(let i=0;i<N;i++){const n=b.pp[i],m=b.pp[(i+1)%N];d+=n.c?` Q${x+n.c[0]*w},${y+n.c[1]*h} ${Q(m)}`:` L${Q(m)}`}
+  return`<path ${a} d="${d}Z"/>`}
  return b.t==="ellipse"?`<ellipse ${a} cx="${x+w/2}" cy="${y+h/2}" rx="${w/2}" ry="${h/2}"/>`:b.t==="tri"?`<polygon ${a} points="${x+w/2},${y} ${x+w},${y+h} ${x},${y+h}"/>`:`<rect ${a} x="${x}" y="${y}" width="${w}" height="${h}"/>`}
 const esc=s=>String(s||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 function plans(){try{return JSON.parse(localStorage.getItem("sdp"))||[]}catch(e){return[]}}
@@ -169,15 +227,15 @@ function geo(){
 }
 
 function draw(forExport=false){
- const gm=geo(),W=gm.W,D=gm.D,vw=W*S+2*P,vh=D*S+2*P+24,cv=$("cv");
+ const gm=geo(),W=gm.W,D=gm.D,vw=W*S+2*P,vh=D*S+2*P+24,cv=$("cv");dim={vw,vh};
  cv.setAttribute("viewBox",`0 0 ${vw} ${vh}`);
  let g="",st2=getComputedStyle(document.documentElement);
- const bg=st2.getPropertyValue("--bg").trim()||"#ffffff";
- const tx=st2.getPropertyValue("--tx").trim()||"#1d2330";
- const mut=st2.getPropertyValue("--mut").trim()||"#6b7385";
- const grid=st2.getPropertyValue("--grid").trim()||"#e6e9ef";
- const ac=st2.getPropertyValue("--ac").trim()||"#2f6fed";
- if(forExport)g+=`<rect x="0" y="0" width="${vw}" height="${vh}" fill="${bg}"/>`;
+ const lt=forExport==="paper",V=(n,d)=>lt?d:(st2.getPropertyValue(n).trim()||d);
+ const bg=V("--bg","#ffffff");
+ const tx=V("--tx","#1d2330");
+ const mut=V("--mut","#6b7385");
+ const grid=V("--grid","#e6e9ef");
+ const ac=V("--ac","#2f6fed");
  for(let i=0;i<=W;i++)g+=`<line x1="${P+i*S}" y1="${P}" x2="${P+i*S}" y2="${P+D*S}" stroke="${grid}"/>`;
  for(let j=0;j<=D;j++)g+=`<line x1="${P}" y1="${P+j*S}" x2="${P+W*S}" y2="${P+j*S}" stroke="${grid}"/>`;
  const pt=gm.pts;
@@ -185,15 +243,15 @@ function draw(forExport=false){
  if(st.mode==="quad"){
   const cx0=pt.reduce((s,p)=>s+p[0],0)/4,cy0=pt.reduce((s,p)=>s+p[1],0)/4;
   pt.forEach((p,i)=>{const q=pt[(i+1)%4],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,L=Math.hypot(p[0]-q[0],p[1]-q[1]),dx=mx-cx0,dy=my-cy0,dl=Math.hypot(dx,dy)||1;
-   g+=`<text x="${P+mx*S+dx/dl*20}" y="${P+my*S+dy/dl*20+4}" text-anchor="middle" font-size="13" fill="${mut}">${f(L)} m</text>`});
+   g+=`<text x="${P+mx*S+dx/dl*20}" y="${P+my*S+dy/dl*20+4}" text-anchor="middle" font-size="13" fill="${mut}">${fu(L)} ${UN}</text>`});
   g+=`<line x1="${P+pt[0][0]*S}" y1="${P+pt[0][1]*S}" x2="${P+pt[1][0]*S}" y2="${P+pt[1][1]*S}" stroke="#e8742a" stroke-width="4"/>`;
  }
  if(st.mode==="rect"){
-  g+=`<text x="${P+W*S/2}" y="${P-22}" text-anchor="middle" font-size="14" fill="${mut}">${f(W)} m</text>`;
-  g+=`<text transform="translate(${P-26},${P+D*S/2}) rotate(-90)" text-anchor="middle" font-size="14" fill="${mut}">${f(D)} m</text>`;
+  g+=`<text x="${P+W*S/2}" y="${P-22}" text-anchor="middle" font-size="14" fill="${mut}">${fu(W)} ${UN}</text>`;
+  g+=`<text transform="translate(${P-26},${P+D*S/2}) rotate(-90)" text-anchor="middle" font-size="14" fill="${mut}">${fu(D)} ${UN}</text>`;
   g+=`<rect x="${P}" y="${P+D*S+4}" width="${W*S}" height="3" fill="#e8742a"/>`;
  }
- g+=`<text x="${P+W*S/2}" y="${P+D*S+30}" text-anchor="middle" font-size="13" font-weight="600" fill="#e8742a">${f(st.mode==="rect"?W:st.q.a)} m</text>`;
+ g+=`<text x="${P+W*S/2}" y="${P+D*S+30}" text-anchor="middle" font-size="13" font-weight="600" fill="#e8742a">${fu(st.mode==="rect"?W:st.q.a)} ${UN}</text>`;
 
  st.b.forEach((b,i)=>{
   const x=P+b.x*S,y=P+b.y*S,w=b.w*S,h=b.h*S,on=!forExport&&i===sel&&selL<0;
@@ -204,7 +262,7 @@ function draw(forExport=false){
   <g${flipTxt}>
    <text x="${cx}" y="${cy-fs*.6}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#1d2330" pointer-events="none">${esc(b.n)}</text>
    <text x="${cx}" y="${cy+fs*.8}" text-anchor="middle" font-size="${fs*.9}" fill="#1d2330" pointer-events="none">${f(ar(b))} m²</text>
-   <text x="${cx}" y="${cy+fs*2.1}" text-anchor="middle" font-size="${fs*.75}" fill="#3b4254" pointer-events="none">${f(b.w)} × ${f(b.h)}</text>
+   <text x="${cx}" y="${cy+fs*2.1}" text-anchor="middle" font-size="${fs*.75}" fill="#3b4254" pointer-events="none">${fu(b.w)} × ${fu(b.h)}</text>
   </g>`;
   if(b.k&&!forExport)g+=`<text x="${x+w-4}" y="${y+15}" text-anchor="end" font-size="13" pointer-events="none">🔒</text>`;
   g+=`</g>`;
@@ -212,7 +270,7 @@ function draw(forExport=false){
 
  st.l.forEach((L,i)=>{const A=L.a,B=L.b,d=L.t==="curve"?`M${P+A[0]*S},${P+A[1]*S} Q${P+L.q[0]*S},${P+L.q[1]*S} ${P+B[0]*S},${P+B[1]*S}`:`M${P+A[0]*S},${P+A[1]*S} L${P+B[0]*S},${P+B[1]*S}`;
   g+=`<g data-l="${i}"><path d="${d}" fill="none" stroke="transparent" stroke-width="18" style="cursor:move"/><path d="${d}" fill="none" stroke="${L.c}" stroke-width="${L.w}" stroke-linecap="round" pointer-events="none"/>`;
-  if(L.t!=="curve")g+=`<text x="${P+(A[0]+B[0])/2*S}" y="${P+(A[1]+B[1])/2*S-8}" text-anchor="middle" font-size="12" fill="${mut}" stroke="${bg}" stroke-width="3" paint-order="stroke" pointer-events="none">${f(Math.hypot(A[0]-B[0],A[1]-B[1]))} m</text>`;
+  if(L.t!=="curve")g+=`<text x="${P+(A[0]+B[0])/2*S}" y="${P+(A[1]+B[1])/2*S-8}" text-anchor="middle" font-size="12" fill="${mut}" stroke="${bg}" stroke-width="3" paint-order="stroke" pointer-events="none">${fu(Math.hypot(A[0]-B[0],A[1]-B[1]))} ${UN}</text>`;
   g+=`</g>`});
 
  if(!forExport&&selL>=0&&st.l[selL]){const L=st.l[selL];g+=`<g data-l="${selL}">`;
@@ -222,6 +280,12 @@ function draw(forExport=false){
  if(!forExport&&drag&&drag.m==="new"){const gs=`fill="none" stroke="${ac}" stroke-width="2" stroke-dasharray="6 4" pointer-events="none"`;
   g+=tool==="line"||tool==="curve"?`<line x1="${P+drag.sx*S}" y1="${P+drag.sy*S}" x2="${P+drag.ex*S}" y2="${P+drag.ey*S}" ${gs}/>`:`<rect x="${P+Math.min(drag.sx,drag.ex)*S}" y="${P+Math.min(drag.sy,drag.ey)*S}" width="${Math.abs(drag.ex-drag.sx)*S}" height="${Math.abs(drag.ey-drag.sy)*S}" ${gs}/>`}
 
+
+ if(!forExport&&pen&&pen.nodes.length){const N=pen.nodes,Q=n=>`${P+n.x*S},${P+n.y*S}`;let d="M"+Q(N[0]);
+  for(let i=1;i<N.length;i++){const a=N[i-1];d+=a.c?` Q${P+a.c[0]*S},${P+a.c[1]*S} ${Q(N[i])}`:` L${Q(N[i])}`}
+  if(pen.cur)d+=` L${Q(pen.cur)}`;
+  g+=`<path d="${d}" fill="none" stroke="${ac}" stroke-width="2.5" pointer-events="none"/>`;
+  N.forEach((n,i)=>g+=`<circle cx="${P+n.x*S}" cy="${P+n.y*S}" r="${i?4:7}" fill="${i?"#fff":ac}" stroke="${ac}" stroke-width="2" pointer-events="none"/>`)}
  const sb=st.b[sel];
  if(!forExport&&sb&&!sb.k&&selL<0){
   const x=P+sb.x*S,y=P+sb.y*S,w=sb.w*S,h=sb.h*S,cx=x+w/2,cy=y+h/2,ang=sb.r||0;
@@ -235,8 +299,8 @@ function draw(forExport=false){
    :`<rect class="rz" data-h="${k}" x="${hx-(v?9:3)}" y="${hy-(v?3:9)}" width="${v?18:6}" height="${v?6:18}" rx="3" fill="#fff" stroke="${ac}" stroke-width="1.5" style="cursor:${cu[k]}-resize"/>`});
   g+=`</g>`;
  }
- if(forExport)return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vw} ${vh}" width="${vw*2}" height="${vh*2}" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">${g}</svg>`;
- cv.innerHTML=g;
+ if(forExport)return{g,vw,vh};
+ cv.innerHTML=g;updInfo();
 
  let tot=0,built=0;
  $("ls").innerHTML=st.b.map((b,i)=>{const a=ar(b);tot+=a;if(!b.ex)built+=a;
@@ -276,7 +340,10 @@ function toLocal(p,c,rad){const dx=p.x-c.x,dy=p.y-c.y,cs=Math.cos(rad),si=Math.s
 function toWorld(l,c,rad){const cs=Math.cos(rad),si=Math.sin(rad);return{x:c.x+l.x*cs-l.y*si,y:c.y+l.x*si+l.y*cs}}
 
 $("cv").addEventListener("pointerdown",e=>{
- if(tool!=="sel"){const p=pt(e);drag={m:"new",before:snapState(),sx:sn(p.x),sy:sn(p.y),ex:sn(p.x),ey:sn(p.y)};$("cv").setPointerCapture(e.pointerId);return}
+ if(tool!=="sel"){const p=pt(e),ln=tool==="line"||tool==="curve";
+  if(ln&&$("dm").value==="pen"){penDown(e,p);return}
+  const q=ln?sp(p,-1,null,false):{x:sn(p.x),y:sn(p.y)};
+  drag={m:"new",before:snapState(),sx:q.x,sy:q.y,ex:q.x,ey:q.y};$("cv").setPointerCapture(e.pointerId);return}
  const lh=e.target.closest("[data-l]");if(lh){selL=+lh.dataset.l;const p=pt(e);drag={m:"l",before:snapState(),h:e.target.dataset.p||"m",sx:p.x,sy:p.y,o:JSON.parse(JSON.stringify(st.l[selL]))};$("cv").setPointerCapture(e.pointerId);all();return}
  const g=e.target.closest("g[data-i]");if(!g){sel=-1;selL=-1;drag=null;all();return}
  sel=+g.dataset.i;selL=-1;const b=st.b[sel],p=pt(e);if(b.k){drag=null;all();return}
@@ -287,9 +354,13 @@ $("cv").addEventListener("pointerdown",e=>{
 });
 
 $("cv").addEventListener("pointermove",e=>{
+ if(pen&&(!drag||drag.m==="pen")){const n=pen.nodes,q=pt(e);
+  if(drag){pen.cur=null;if(tool==="curve"&&n.length>=2&&Math.hypot(q.x-n[n.length-1].x,q.y-n[n.length-1].y)>0.15)n[n.length-2].c=[sn(q.x),sn(q.y)]}
+  else pen.cur=sp(q,-1,n[n.length-1],e.shiftKey);
+  draw();return}
  if(!drag)return;const b=st.b[sel],p=pt(e);
- if(drag.m==="new"){drag.ex=sn(p.x);drag.ey=sn(p.y);draw();return}
- if(drag.m==="l"){moveL(p);all();return}
+ if(drag.m==="new"){if(tool==="line"||tool==="curve"){const q=sp(p,-1,{x:drag.sx,y:drag.sy},e.shiftKey);drag.ex=q.x;drag.ey=q.y}else{drag.ex=sn(p.x);drag.ey=sn(p.y)}draw();return}
+ if(drag.m==="l"){moveL(p,e.shiftKey);all();return}
  if(drag.m==="rot"){
   let deg=Math.atan2(p.y-drag.c0.y,p.x-drag.c0.x)*180/Math.PI+90;
   while(deg>180)deg-=360;while(deg<=-180)deg+=360;
@@ -328,9 +399,11 @@ $("cv").addEventListener("pointermove",e=>{
 });
 ["pointerup","pointercancel"].forEach(t=>$("cv").addEventListener(t,()=>{
  if(!drag)return;
- const bef=drag.before;
- if(drag.m==="new")mk(drag);
- drag=null;pushHist(bef);
+ const bef=drag.before,m=drag.m,h=drag.h;
+ if(m==="new")mk(drag);
+ drag=null;
+ if(m==="l"&&(h==="a"||h==="b")&&$("dm").value==="join")autoClose(selL);
+ pushHist(bef);
 }));
 
 document.addEventListener("focusin",e=>{if(e.target.matches("input,select"))focusSnap=snapState()});
@@ -374,14 +447,17 @@ $("sw").innerHTML=PAL.map(c=>`<i data-c="${c}" style="background:${c}"></i>`).jo
 $("sw").addEventListener("click",e=>{const c=e.target.dataset.c,b=st.b[sel];if(c&&b){commit();b.c=c;all()}});
 $("lk").onclick=()=>{const b=st.b[sel];if(b){commit();b.k=!b.k;all()}};
 
-function moveL(p){const L=st.l[selL],o=drag.o;if(drag.h==="m"){const dx=sn(p.x-drag.sx),dy=sn(p.y-drag.sy);["a","b","q"].forEach(k=>{if(o[k])L[k]=[o[k][0]+dx,o[k][1]+dy]})}else L[drag.h]=[sn(p.x),sn(p.y)]}
-function setTool(t){tool=t;document.querySelectorAll("#tools button[data-t]").forEach(b=>b.classList.toggle("p",b.dataset.t===t));$("cv").style.cursor=t==="sel"?"":"crosshair"}
-$("tools").addEventListener("click",e=>{const t=e.target.dataset.t;if(t)setTool(t)});
+function moveL(p,shift){const L=st.l[selL],o=drag.o;
+ if(drag.h==="m"){const dx=sn(p.x-drag.sx),dy=sn(p.y-drag.sy);["a","b","q"].forEach(k=>{if(o[k])L[k]=[o[k][0]+dx,o[k][1]+dy]})}
+ else if(drag.h==="q")L.q=[sn(p.x),sn(p.y)];
+ else{const t=drag.h==="a"?o.b:o.a,q=sp(p,selL,{x:t[0],y:t[1]},shift);L[drag.h]=[q.x,q.y]}}
+function setTool(t){pen=null;tool=t;document.querySelectorAll("#tools button[data-t]").forEach(b=>b.classList.toggle("p",b.dataset.t===t));$("cv").style.cursor=t==="sel"?"":"crosshair";updHint()}
+$("tools").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)setTool(b.dataset.t)});
 function mk(d){const sx=d.sx,sy=d.sy;
  if(tool==="line"||tool==="curve"){let ex=d.ex,ey=d.ey;if(Math.hypot(ex-sx,ey-sy)<0.2){ex=sx+3;ey=sy}
   const L={t:tool,a:[sx,sy],b:[ex,ey],c:"#2f6fed",w:3};
   if(tool==="curve"){const dx=ex-sx,dy=ey-sy;L.q=[(sx+ex)/2-dy*.3,(sy+ey)/2+dx*.3]}
-  st.l.push(L);selL=st.l.length-1}
+  st.l.push(L);selL=st.l.length-1;if($("dm").value==="join")autoClose(selL)}
  else{let x=Math.min(sx,d.ex),y=Math.min(sy,d.ey),w=Math.abs(d.ex-sx),h=Math.abs(d.ey-sy);if(w<0.3||h<0.3){x=sx;y=sy;w=3;h=3}
   const nm={rect:"Khu vực",ellipse:"Hình tròn",tri:"Tam giác"}[tool];
   st.b.push({t:tool,n:nm+" "+(st.b.length+1),x:Math.max(0,x),y:Math.max(0,y),w,h,r:0,c:PAL[st.b.length%PAL.length]});sel=st.b.length-1;selL=-1}
@@ -391,17 +467,85 @@ $("lw").addEventListener("input",e=>{const n=parseFloat(e.target.value);if(selL>
 $("ldel").onclick=delSel;
 
 function dlBlob(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-$("expsvg").onclick=()=>{const s=draw(true);dlBlob(new Blob([s],{type:"image/svg+xml;charset=utf-8"}),(st.pn||"so-do-khoi")+".svg")};
+
+/* ===== Bắt điểm, khóa trục, tạo khối kín ===== */
+function mag(x,y,skip){let best=null,bd=0.2;const c=[];
+ st.l.forEach((L,i)=>{if(i!==skip)c.push(L.a,L.b)});if(pen)pen.nodes.forEach(n=>c.push([n.x,n.y]));geo().pts.forEach(p=>c.push(p));
+ c.forEach(q=>{const d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;best=q}});return best&&{x:best[0],y:best[1]}}
+function sp(p,skip,an,shift){let x=sn(p.x),y=sn(p.y);
+ if(shift&&an){if(Math.abs(p.x-an.x)>=Math.abs(p.y-an.y))y=an.y;else x=an.x}
+ const m=mag(x,y,skip);
+ if(m&&(!(shift&&an)||Math.abs(m.x-an.x)<1e-6||Math.abs(m.y-an.y)<1e-6)){x=m.x;y=m.y}
+ return{x,y}}
+function mkPath(nodes){const pts=[],n=nodes.length;
+ nodes.forEach((a,i)=>{const b=nodes[(i+1)%n];pts.push([a.x,a.y]);if(a.c)for(let t=1;t<16;t++){const u=t/16,k0=(1-u)*(1-u),k1=2*u*(1-u),k2=u*u;pts.push([k0*a.x+k1*a.c[0]+k2*b.x,k0*a.y+k1*a.c[1]+k2*b.y])}});
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(0.01,Math.max(...xs)-x0),h=Math.max(0.01,Math.max(...ys)-y0);
+ let A=0;pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length];A+=(p[0]-x0)/w*(q[1]-y0)/h-(q[0]-x0)/w*(p[1]-y0)/h});
+ st.b.push({t:"path",n:"Khối "+(st.b.length+1),x:x0,y:y0,w,h,r:0,c:PAL[st.b.length%PAL.length],af:Math.abs(A)/2,
+  pp:nodes.map(a=>({u:(a.x-x0)/w,v:(a.y-y0)/h,c:a.c?[(a.c[0]-x0)/w,(a.c[1]-y0)/h]:null}))});
+ sel=st.b.length-1;selL=-1}
+function penDown(e,p){if(!pen)pen={nodes:[],cur:null};
+ const n=pen.nodes,q=sp(p,-1,n[n.length-1],e.shiftKey);
+ if(n.length>=3&&Math.hypot(q.x-n[0].x,q.y-n[0].y)<0.25){penEnd(true);return}
+ if(n.length&&Math.hypot(q.x-n[n.length-1].x,q.y-n[n.length-1].y)<1e-6)return;
+ n.push({x:q.x,y:q.y,c:null});pen.cur=null;drag={m:"pen",before:snapState()};$("cv").setPointerCapture(e.pointerId);draw()}
+function penEnd(close){if(!pen)return;const n=pen.nodes,bef=snapState();
+ if(close&&n.length>=3)mkPath(n.map(o=>({...o})));
+ else if(n.length>=2){for(let i=0;i<n.length-1;i++){const a=n[i],b=n[i+1];
+  st.l.push(a.c?{t:"curve",a:[a.x,a.y],b:[b.x,b.y],q:a.c,c:"#2f6fed",w:3}:{t:"line",a:[a.x,a.y],b:[b.x,b.y],c:"#2f6fed",w:3})}selL=st.l.length-1}
+ pen=null;drag=null;pushHist(bef);setTool("sel");all()}
+function autoClose(ei){const E=st.l[ei];if(!E)return;
+ const key=p=>Math.round(p[0]*50)+","+Math.round(p[1]*50),ka=key(E.a),kb=key(E.b);if(ka===kb)return;
+ const adj={};st.l.forEach((L,i)=>{if(i===ei)return;const u=key(L.a),v=key(L.b);(adj[u]=adj[u]||[]).push([i,v,0]);(adj[v]=adj[v]||[]).push([i,u,1])});
+ const prev={[kb]:null},q=[kb];
+ while(q.length){const u=q.shift();if(u===ka)break;(adj[u]||[]).forEach(([i,v,r])=>{if(!(v in prev)){prev[v]={u,i,r};q.push(v)}})}
+ if(!(ka in prev))return;
+ const ch=[];for(let v=ka;prev[v];v=prev[v].u)ch.unshift({i:prev[v].i,r:prev[v].r});
+ const cyc=[{i:ei,r:0},...ch],nodes=cyc.map(({i,r})=>{const L=st.l[i],t=r?L.b:L.a;return{x:t[0],y:t[1],c:L.t==="curve"&&L.q?[L.q[0],L.q[1]]:null}});
+ if(cyc.length<3&&!nodes.some(n=>n.c))return;
+ const rm=new Set(cyc.map(c=>c.i));st.l=st.l.filter((_,i)=>!rm.has(i));mkPath(nodes)}
+$("cv").addEventListener("dblclick",()=>{if(pen)penEnd(false)});
+
+/* ===== Xuất theo tỉ lệ in ===== */
+const PAPER={A4:[210,297],A3:[297,420],A2:[420,594],A1:[594,841]},SCL=[10,20,25,50,75,100,150,200,250,300,400,500,1000,2000],MG=10;
+function plan(){const pk=$("pp").value;if(pk==="0"||!dim.vw)return null;
+ const [a,b]=PAPER[pk],cw=dim.vw/S,ch=dim.vh/S,sc=$("psc").value==="custom"?Math.max(1,+$("pcs").value||0):+$("psc").value,land=cw>=ch,os=land?[[b,a],[a,b]]:[[a,b],[b,a]];
+ for(const den of sc?[sc]:SCL)for(const [pw,ph] of os)if(cw*1000/den<=pw-2*MG&&ch*1000/den<=ph-2*MG-8)return{pw,ph,den,ok:true,k:1000/den/S};
+ const den=sc||SCL[SCL.length-1],[pw,ph]=os[0];return{pw,ph,den,ok:false,k:1000/den/S}}
+function updInfo(){const pl=plan(),el=$("pinfo");if(!el)return;el.style.color=pl&&!pl.ok?"#d33":"";
+ el.textContent=pl?`Xuất ${$("pp").value} ${pl.pw>pl.ph?"ngang":"dọc"} · tỉ lệ 1:${pl.den}`+(pl.ok?"":" · ⚠ bản vẽ lớn hơn khổ giấy, hãy chọn tỉ lệ nhỏ hơn hoặc khổ lớn hơn"):"Xuất theo kích thước màn hình (không theo tỉ lệ in)."}
+["pp","psc","dpi"].forEach(id=>$(id).addEventListener("change",()=>{$("pcsw").hidden=$("psc").value!=="custom";updInfo()}));$("pcs").addEventListener("input",updInfo);
+function buildSvg(){const pl=plan(),d=draw(pl?"paper":true),ff="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+ if(!pl){const bg=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()||"#fff";
+  return{svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${d.vw} ${d.vh}" width="${d.vw*2}" height="${d.vh*2}" style="${ff}"><rect width="100%" height="100%" fill="${bg}"/>${d.g}</svg>`,w:d.vw*2,h:d.vh*2,tag:""}}
+ const {pw,ph,den,k}=pl,tx=(pw-d.vw*k)/2,ty=MG+(ph-2*MG-8-d.vh*k)/2,N=[1,2,5,10,20,50].find(n=>n*1000/den>=15)||50,len=N*1000/den,nm=esc(st.pn||"Sơ đồ khối mặt bằng");
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${pw} ${ph}" width="${pw}mm" height="${ph}mm" style="${ff}"><rect width="${pw}" height="${ph}" fill="#fff"/><rect x="5" y="5" width="${pw-10}" height="${ph-10}" fill="none" stroke="#1d2330" stroke-width=".3"/>`+
+  `<g transform="translate(${tx},${ty}) scale(${k})">${d.g}</g>`+
+  `<text x="${MG}" y="${ph-MG}" font-size="3.4" font-weight="600" fill="#1d2330">${nm} — ${$("pp").value} — Tỉ lệ 1:${den}</text>`+
+  `<g transform="translate(${pw-MG-len},${ph-MG-1.4})"><rect width="${len}" height="1.2" fill="none" stroke="#1d2330" stroke-width=".2"/><rect width="${len/2}" height="1.2" fill="#1d2330"/><text y="-1" font-size="2.6" fill="#1d2330">0</text><text x="${len}" y="-1" text-anchor="end" font-size="2.6" fill="#1d2330">${N} m</text></g></svg>`;
+ return{svg,pl,tag:"_"+$("pp").value+"_1-"+den}}
+let pvB=null,pvN="",pvU="";
+function openPv(blob,name,info){closePv();pvB=blob;pvN=name;pvU=URL.createObjectURL(blob);$("pvimg").src=pvU;$("pvinfo").textContent=info+" · "+name;$("pv").hidden=false}
+function closePv(){if(pvU)URL.revokeObjectURL(pvU);pvU="";$("pvimg").removeAttribute("src");$("pv").hidden=true}
+$("pvdl").onclick=()=>{if(pvB)dlBlob(pvB,pvN)};$("pvx").onclick=closePv;
+$("pv").addEventListener("click",e=>{if(e.target.id==="pv")closePv()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pv").hidden)closePv()});
+const pinf=o=>o.pl?` · ${$("pp").value} ${o.pl.pw>o.pl.ph?"ngang":"dọc"} · tỉ lệ 1:${o.pl.den}`:" · theo màn hình";
+$("expsvg").onclick=()=>{const o=buildSvg();openPv(new Blob([o.svg],{type:"image/svg+xml;charset=utf-8"}),(st.pn||"so-do-khoi")+o.tag+".svg","SVG vector"+pinf(o))};
 $("exppng").onclick=()=>{
- const s=draw(true),img=new Image(),url=URL.createObjectURL(new Blob([s],{type:"image/svg+xml;charset=utf-8"}));
- img.onload=()=>{const c=document.createElement("canvas");c.width=img.width;c.height=img.height;c.getContext("2d").drawImage(img,0,0);URL.revokeObjectURL(url);
-  c.toBlob(b=>{if(b)dlBlob(b,(st.pn||"so-do-khoi")+".png")},"image/png")};
+ const o=buildSvg();let w=o.w,h=o.h;
+ if(o.pl){const mm=(+$("dpi").value)/25.4;w=Math.round(o.pl.pw*mm);h=Math.round(o.pl.ph*mm);const r=Math.sqrt(1.2e8/(w*h));if(r<1){w=Math.floor(w*r);h=Math.floor(h*r)}}
+ const img=new Image(),url=URL.createObjectURL(new Blob([o.svg],{type:"image/svg+xml;charset=utf-8"}));
+ img.onload=()=>{const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);URL.revokeObjectURL(url);
+  c.toBlob(b=>{if(b)openPv(b,(st.pn||"so-do-khoi")+o.tag+".png","PNG "+w+"×"+h+" px"+pinf(o))},"image/png")};
  img.src=url;
 };
 
 document.addEventListener("keydown",e=>{
  if(e.target.matches("input,textarea,select"))return;
  const mod=e.ctrlKey||e.metaKey;
+ if(pen){if(e.key==="Enter"){e.preventDefault();penEnd(true);return}
+  if(e.key==="Backspace"||e.key==="Delete"){e.preventDefault();pen.nodes.pop();if(!pen.nodes.length)pen=null;draw();return}}
  if(mod&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redo():undo();return}
  if(mod&&e.key.toLowerCase()==="y"){e.preventDefault();redo();return}
  if(mod&&e.key.toLowerCase()==="d"){e.preventDefault();dupSel();return}
@@ -439,4 +583,20 @@ let t0="auto";try{t0=localStorage.getItem("sdt")||"auto"}catch(e){}
 $("th").onchange=e=>setTheme(e.target.value);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>draw());
 lotFill();ensurePlan();setTheme(t0);all();listPlans();$("pn").value=st.pn||"";
+
+/* ===== Giao diện: tab, gợi ý, thanh bút ===== */
+function tab(n){document.querySelectorAll(".pane").forEach(p=>p.hidden=p.dataset.pane!==n);document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===n))}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)tab(b.dataset.tab)});
+$("cv").addEventListener("pointerdown",e=>{if(tool==="sel"&&e.target.closest("g[data-i],[data-l]"))tab("sel")});
+function updHint(){const ln=tool==="line"||tool==="curve",pm=$("dm").value==="pen";
+ $("th2").textContent=tool==="sel"?"Chạm/kéo khối để chọn và di chuyển · chấm tròn trên đỉnh: xoay · tay nắm quanh khối: đổi kích thước"
+  :ln?(pm?"Bấm từng điểm"+(tool==="curve"?" (kéo để uốn cong đoạn vừa vẽ)":"")+" · bấm lại điểm đầu hoặc ‘Khép kín’ để tạo khối · Shift khóa ngang/dọc":"Kéo từ điểm đầu đến điểm cuối · các nét nối kín sẽ tự gộp thành khối · Shift khóa ngang/dọc")
+  :"Kéo trên bản vẽ để tạo "+({rect:"khối chữ nhật",ellipse:"hình tròn",tri:"tam giác"}[tool]);
+ $("penbar").hidden=!(ln&&pm)}
+$("dm").addEventListener("change",updHint);
+$("pbUndo").onclick=()=>{if(pen){pen.nodes.pop();if(!pen.nodes.length)pen=null;draw()}};
+$("pbClose").onclick=()=>penEnd(true);$("pbEnd").onclick=()=>penEnd(false);
+$("pbCancel").onclick=()=>{setTool("sel");draw()};
+if(innerWidth>860)$("opt").open=true;
+updHint();
 </script></body></html>
