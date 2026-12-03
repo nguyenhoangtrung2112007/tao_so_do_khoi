@@ -158,8 +158,8 @@ function draw(){
  if(L.t!=="curve")g+=`<text x="${P+(A[0]+B[0])/2*S}" y="${P+(A[1]+B[1])/2*S-8}" text-anchor="middle" font-size="12" fill="${mut}" stroke="${st2.getPropertyValue("--bg")}" stroke-width="3" paint-order="stroke" pointer-events="none">${f(Math.hypot(A[0]-B[0],A[1]-B[1]))} m</text>`;
  g+=`</g>`});
  if(selL>=0&&st.l[selL]){const L=st.l[selL];g+=`<g data-l="${selL}">`;
-  if(L.t==="curve")g+=`<polyline points="${P+L.a[0]*S},${P+L.a[1]*S} ${P+L.q[0]*S},${P+L.q[1]*S} ${P+L.b[0]*S},${P+L.b[1]*S}" fill="none" stroke="${ac}" stroke-dasharray="4 4" pointer-events="none"/><rect class="lh" data-p="q" x="${P+L.q[0]*S-10}" y="${P+L.q[1]*S-10}" width="20" height="20" fill="#fff" stroke="${ac}" stroke-width="3"/>`;
-  ["a","b"].forEach(k=>g+=`<circle class="lh" data-p="${k}" cx="${P+L[k][0]*S}" cy="${P+L[k][1]*S}" r="13" fill="#fff" stroke="${ac}" stroke-width="3"/>`);g+=`</g>`}
+  if(L.t==="curve")g+=`<polyline points="${P+L.a[0]*S},${P+L.a[1]*S} ${P+L.q[0]*S},${P+L.q[1]*S} ${P+L.b[0]*S},${P+L.b[1]*S}" fill="none" stroke="${ac}" stroke-dasharray="4 4" pointer-events="none"/><rect class="lh" data-p="q" x="${P+L.q[0]*S-5}" y="${P+L.q[1]*S-5}" width="10" height="10" fill="#fff" stroke="${ac}" stroke-width="3"/>`;
+  ["a","b"].forEach(k=>g+=`<circle class="lh" data-p="${k}" cx="${P+L[k][0]*S}" cy="${P+L[k][1]*S}" r="6.5" fill="#fff" stroke="${ac}" stroke-width="3"/>`);g+=`</g>`}
  if(drag&&drag.m==="new"){const gs=`fill="none" stroke="${ac}" stroke-width="2" stroke-dasharray="6 4" pointer-events="none"`;
   g+=tool==="line"||tool==="curve"?`<line x1="${P+drag.sx*S}" y1="${P+drag.sy*S}" x2="${P+drag.ex*S}" y2="${P+drag.ey*S}" ${gs}/>`:`<rect x="${P+Math.min(drag.sx,drag.ex)*S}" y="${P+Math.min(drag.sy,drag.ey)*S}" width="${Math.abs(drag.ex-drag.sx)*S}" height="${Math.abs(drag.ey-drag.sy)*S}" ${gs}/>`}
  const sb=st.b[sel];
@@ -167,8 +167,8 @@ function draw(){
   g+=`<g data-i="${sel}">`;
   [["nw",x,y],["n",x+w/2,y],["ne",x+w,y],["e",x+w,y+h/2],["se",x+w,y+h],["s",x+w/2,y+h],["sw",x,y+h],["w",x,y+h/2]].forEach(([k,hx,hy])=>{
    const c=k.length===2,v=k==="n"||k==="s";
-   g+=c?`<circle class="rz" data-h="${k}" cx="${hx}" cy="${hy}" r="13" fill="#fff" stroke="${ac}" stroke-width="3" style="cursor:${cu[k]}-resize"/>`
-   :`<rect class="rz" data-h="${k}" x="${hx-(v?18:6)}" y="${hy-(v?6:18)}" width="${v?36:12}" height="${v?12:36}" rx="6" fill="#fff" stroke="${ac}" stroke-width="2" style="cursor:${cu[k]}-resize"/>`});
+   g+=c?`<circle class="rz" data-h="${k}" cx="${hx}" cy="${hy}" r="6.5" fill="#fff" stroke="${ac}" stroke-width="2" style="cursor:${cu[k]}-resize"/>`
+   :`<rect class="rz" data-h="${k}" x="${hx-(v?9:3)}" y="${hy-(v?3:9)}" width="${v?18:6}" height="${v?6:18}" rx="3" fill="#fff" stroke="${ac}" stroke-width="1.5" style="cursor:${cu[k]}-resize"/>`});
   g+=`</g>`}
  cv.innerHTML=g;
  let tot=0;
