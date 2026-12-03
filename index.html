@@ -52,7 +52,7 @@ svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
    <label style="flex:0 0 90px">Bước bám (m)<input type="number" id="step" value="0.05" step="0.01" min="0.01"></label>
    <label style="flex:0 0 auto;flex-direction:row;align-items:center;gap:6px;color:var(--tx)"><input type="checkbox" id="ratio">Giữ tỉ lệ khi kéo góc</label>
   </div>
-  <div class="row" id="tools"><button data-t="sel" class="p">Chọn</button><button data-t="rect">▭ Khối</button><button data-t="ellipse">◯ Tròn</button><button data-t="tri">△ Tam giác</button><button data-t="line">╱ Đường thẳng</button><button data-t="curve">◠ Đường cong</button></div>
+  <div class="row" id="tools"><button data-t="sel" class="p">Chọn</button><button data-t="rect">▭ Khối</button><button data-t="ellipse">◯ Tròn</button><button data-t="tri">△ Tam giác</button><button data-t="line">╱ Đường thẳng</button><button data-t="curve">◠ Đường cong</button><button id="bu" title="Ctrl+Z">↶ Quay lại</button><button id="br" title="Ctrl+Y">↷ Làm lại</button></div>
   <svg id="cv"></svg>
   <div class="hint">Kéo khối để di chuyển. Chọn khối rồi kéo chấm tròn ở góc để đổi cả ngang lẫn dọc (theo đường chéo), kéo thanh ở giữa cạnh để chỉ đổi ngang hoặc chỉ đổi dọc. Mặt tiền nằm ở cạnh dưới.</div>
  </div>
@@ -95,7 +95,7 @@ let st={mode:"rect",W:8,D:12,q:{a:8,b:12,c:8,d:12,e:14.42},b:[
 {n:"Phòng ngủ 1",x:4.95,y:5.65,w:3.05,h:4,c:PAL[0]},
 {n:"Phòng khách",x:0,y:7.35,w:4.95,h:4.65,c:PAL[3]},
 {n:"Phòng thờ",x:4.95,y:9.65,w:3.05,h:2.35,c:PAL[4]}]};
-let sel=0,drag=null,tool="sel",selL=-1,armed="";
+let sel=0,drag=null,tool="sel",selL=-1,armed="";let undo=[],redo=[],prevJ=null,lastT=0,skipH=false;
 const f=v=>(Math.round(v*100)/100).toString().replace(".",",");
 const ar=b=>b.t==="ellipse"?Math.PI*b.w*b.h/4:b.t==="tri"?b.w*b.h/2:b.w*b.h;
 function shp(b,x,y,w,h,on,ac){const a=`class="blk" fill="${b.c}" fill-opacity=".85" stroke="${on?ac:"#555"}" stroke-width="${on?3:1}" style="cursor:move"`;
@@ -104,7 +104,17 @@ const esc=s=>s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 function plans(){try{return JSON.parse(localStorage.getItem("sdp"))||[]}catch(e){return[]}}
 function putPlans(a){try{localStorage.setItem("sdp",JSON.stringify(a))}catch(e){}}
 function pdata(){const o=JSON.parse(JSON.stringify(st));delete o.pid;delete o.pn;return o}
-function save(){try{localStorage.setItem("sdk",JSON.stringify(st))}catch(e){}
+function track(){const j=JSON.stringify(pdata());if(prevJ===null){prevJ=j;uiH();return}if(j===prevJ)return;
+ if(!skipH){const now=Date.now(),co=drag?!!drag.hp:now-lastT<700;
+  if(!co){undo.push(prevJ);if(undo.length>100)undo.shift();redo=[]}
+  if(drag)drag.hp=true;lastT=now}
+ prevJ=j;uiH()}
+function uiH(){$("bu").disabled=!undo.length;$("br").disabled=!redo.length}
+function applyJ(j){skipH=true;const pid=st.pid,pn=st.pn;st=Object.assign({mode:"rect",W:8,D:12,q:{a:8,b:12,c:8,d:12,e:14.42},l:[]},JSON.parse(j),{pid,pn});
+ if(sel>=st.b.length)sel=st.b.length-1;selL=-1;lotFill();all();skipH=false;prevJ=j;uiH()}
+function doUndo(){if(!undo.length)return;redo.push(prevJ);applyJ(undo.pop())}
+function doRedo(){if(!redo.length)return;undo.push(prevJ);applyJ(redo.pop())}
+function save(){track();try{localStorage.setItem("sdk",JSON.stringify(st))}catch(e){}
  if(st.pid){const a=plans(),r=a.find(p=>p.id===st.pid);if(r){r.d=pdata();r.ts=Date.now();putPlans(a)}}}
 try{const r=localStorage.getItem("sdk");if(r){const o=JSON.parse(r);if(o&&o.b&&o.b.length)st=o}}catch(e){}
 st.mode=st.mode||"rect";st.q=st.q||{a:st.W,b:st.D,c:st.W,d:st.D,e:Math.hypot(st.W,st.D)};
@@ -178,7 +188,7 @@ function draw(){
 function fill(){
  const b=st.b[sel];$("ed").style.display=selL<0?"":"none";$("edl").style.display=selL>=0?"":"none";
  if(selL>=0){const L=st.l[selL];if(L){$("lc").value=L.c;$("lw").value=L.w}return}
- $("ed").style.opacity=b?1:.4;if(!b)return;
+ $("ed").style.opacity=b?1:.4;["n","w","h","x","y","c","dg"].forEach(i=>$(i).disabled=!b);if(!b)return;
  $("n").value=b.n;$("w").value=+b.w.toFixed(2);$("h").value=+b.h.toFixed(2);$("x").value=+b.x.toFixed(2);$("y").value=+b.y.toFixed(2);$("c").value=b.c;$("dg").value=+Math.hypot(b.w,b.h).toFixed(2);
  ["w","h","x","y","dg"].forEach(i=>$(i).disabled=!!b.k);$("lk").textContent=b.k?"🔓 Mở khoá":"🔒 Khoá";
 }
@@ -188,7 +198,7 @@ const sn=v=>{const s=parseFloat($("step").value);return $("snap").checked&&s>0?+
 $("cv").addEventListener("pointerdown",e=>{
  if(tool!=="sel"){const p=pt(e);drag={m:"new",sx:sn(p.x),sy:sn(p.y),ex:sn(p.x),ey:sn(p.y)};$("cv").setPointerCapture(e.pointerId);return}
  const lh=e.target.closest("[data-l]");if(lh){selL=+lh.dataset.l;const p=pt(e);drag={m:"l",h:e.target.dataset.p||"m",sx:p.x,sy:p.y,o:JSON.parse(JSON.stringify(st.l[selL]))};$("cv").setPointerCapture(e.pointerId);all();return}
- const g=e.target.closest("g[data-i]");if(!g)return;
+ const g=e.target.closest("g[data-i]");if(!g){sel=-1;selL=-1;all();return}
  sel=+g.dataset.i;selL=-1;const b=st.b[sel],p=pt(e);if(b.k){drag=null;all();return}
  drag={m:e.target.classList.contains("rz")?"r":"m",hd:e.target.dataset.h||"",ox:p.x-b.x,oy:p.y-b.y,sx:p.x,sy:p.y,x:b.x,y:b.y,w:b.w,h:b.h};
  $("cv").setPointerCapture(e.pointerId);all();
@@ -230,7 +240,7 @@ $("mode").addEventListener("change",e=>{st.mode=e.target.value;if(st.mode==="qua
 $("dg").addEventListener("input",e=>{const n=parseFloat(e.target.value),b=st.b[sel];if(b&&n>0.1&&byDiag(b,"w","h",n)){$("w").value=+b.w.toFixed(2);$("h").value=+b.h.toFixed(2);draw();save()}});
 $("add").onclick=()=>{selL=-1;st.b.push({n:"Khu vực "+(st.b.length+1),x:0,y:0,w:3,h:3,c:PAL[st.b.length%PAL.length]});sel=st.b.length-1;all()};
 $("dup").onclick=()=>{const b=st.b[sel];if(!b)return;st.b.push({...b,k:false,n:b.n+" (bản sao)",x:b.x+0.5,y:b.y+0.5});sel=st.b.length-1;all()};
-$("del").onclick=()=>{if(!st.b.length)return;st.b.splice(sel,1);sel=Math.max(0,Math.min(sel,st.b.length-1));all()};
+$("del").onclick=()=>{if(sel<0||!st.b[sel])return;st.b.splice(sel,1);sel=Math.max(0,Math.min(sel,st.b.length-1));all()};
 $("sw").innerHTML=PAL.map(c=>`<i data-c="${c}" style="background:${c}"></i>`).join("");
 $("sw").addEventListener("click",e=>{const c=e.target.dataset.c,b=st.b[sel];if(c&&b){b.c=c;all()}});
 $("lk").onclick=()=>{const b=st.b[sel];if(b){b.k=!b.k;all()}};
@@ -252,7 +262,7 @@ $("ldel").onclick=()=>{if(selL>=0){st.l.splice(selL,1);selL=-1;all()}};
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 function listPlans(){$("pl").innerHTML=plans().map(p=>`<div class="${p.id===st.pid?"on":""}" data-p="${p.id}"><b>${esc(p.name)}</b><button data-x="${p.id}">✕</button></div>`).join("")}
 function ensurePlan(){st.l=st.l||[];const a=plans();if(!st.pid||!a.some(p=>p.id===st.pid)){st.pid=st.pid||nid();st.pn=st.pn||"Phương án "+(a.length+1);a.unshift({id:st.pid,name:st.pn,ts:Date.now(),d:pdata()});putPlans(a)}}
-function openPlan(id){const r=plans().find(p=>p.id===id);if(!r)return;st=Object.assign({mode:"rect",W:8,D:12,q:{a:8,b:12,c:8,d:12,e:14.42},l:[]},JSON.parse(JSON.stringify(r.d)),{pid:r.id,pn:r.name});sel=0;selL=-1;$("pn").value=r.name;lotFill();all();listPlans()}
+function openPlan(id){const r=plans().find(p=>p.id===id);if(!r)return;st=Object.assign({mode:"rect",W:8,D:12,q:{a:8,b:12,c:8,d:12,e:14.42},l:[]},JSON.parse(JSON.stringify(r.d)),{pid:r.id,pn:r.name});sel=0;selL=-1;undo=[];redo=[];prevJ=JSON.stringify(pdata());uiH();$("pn").value=r.name;lotFill();all();listPlans()}
 function newPlan(cp){const a=plans(),o=cp?pdata():{mode:st.mode,W:st.W,D:st.D,q:{...st.q},b:[],l:[]},id=nid();a.unshift({id,name:cp?st.pn+" (bản sao)":"Phương án "+(a.length+1),ts:Date.now(),d:o});putPlans(a);openPlan(id)}
 $("pnew").onclick=()=>newPlan(false);$("pdup").onclick=()=>newPlan(true);
 $("pn").addEventListener("input",e=>{const a=plans(),r=a.find(p=>p.id===st.pid);if(r){r.name=e.target.value||"Không tên";putPlans(a);st.pn=r.name;listPlans()}});
@@ -270,5 +280,13 @@ function setTheme(t){const r=document.documentElement;if(t==="light"||t==="dark"
 let t0="auto";try{t0=localStorage.getItem("sdt")||"auto"}catch(e){}
 $("th").onchange=e=>setTheme(e.target.value);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>draw());
+$("bu").onclick=doUndo;$("br").onclick=doRedo;
+document.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&!e.altKey){const k=e.key.toLowerCase(),ty=e.target.type;if(!(e.target.tagName==="TEXTAREA"||ty==="text"||ty==="number")){if(k==="z"){e.preventDefault();e.shiftKey?doRedo():doUndo();return}if(k==="y"){e.preventDefault();doRedo();return}}}
+ const t=e.target.tagName;if(t==="INPUT"||t==="SELECT"||t==="TEXTAREA")return;
+ if(e.key==="Escape"){sel=-1;selL=-1;setTool("sel");all();return}
+ if(e.key!=="Delete"&&e.key!=="Backspace")return;
+ if(selL>=0&&st.l[selL]){e.preventDefault();st.l.splice(selL,1);selL=-1;all()}
+ else if(sel>=0&&st.b[sel]&&!st.b[sel].k){e.preventDefault();st.b.splice(sel,1);sel=-1;all()}});
 lotFill();ensurePlan();setTheme(t0);all();listPlans();$("pn").value=st.pn||"";
 </script></body></html>
