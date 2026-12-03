@@ -41,6 +41,9 @@ details summary{cursor:pointer;font-weight:600;font-size:13px;padding:2px 0}deta
 #th2{font-size:13px;margin:8px 0 0;padding:7px 10px;background:var(--bg);border-radius:8px}
 #penbar{display:flex;gap:6px;margin-top:8px}#penbar button{flex:1;min-height:42px}
 .stage .card+.card{margin-top:10px}
+footer.contact{max-width:1476px;margin:0 12px 16px}
+@media(min-width:1500px){footer.contact{margin:0 auto 16px}}
+.cbtn{display:inline-block;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ac);text-decoration:none;font-weight:600;overflow-wrap:anywhere}
 @media(max-width:860px){
  .app{grid-template-columns:minmax(0,1fr);padding:8px;gap:8px;padding-bottom:88px}
  .rail{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:30;flex-direction:row;overflow-x:auto;border-radius:0;border-width:1px 0 0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:4px}
@@ -49,6 +52,7 @@ details summary{cursor:pointer;font-weight:600;font-size:13px;padding:2px 0}deta
  svg{max-height:62vh}
  input,select{font-size:16px!important}button{min-height:40px}
  .sw i{width:34px;height:34px}.top{padding:8px 10px}
+ footer.contact{margin:0 8px 88px}
 }
 #pv{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px}
 .pvc{background:var(--card);border:1px solid var(--bd);border-radius:12px;max-width:960px;width:100%;max-height:100%;display:flex;flex-direction:column;padding:10px;gap:8px;margin:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
@@ -164,6 +168,14 @@ details summary{cursor:pointer;font-weight:600;font-size:13px;padding:2px 0}deta
  </section>
 </aside>
 </div>
+<footer class="card contact">
+ <h2>Liên hệ &amp; góp ý</h2>
+ <div class="hint" style="margin:0 0 8px">Cần hướng dẫn sử dụng hoặc muốn góp ý, báo lỗi, đề xuất tính năng? Vui lòng liên hệ:</div>
+ <div class="row" style="margin-bottom:0">
+  <a class="cbtn" href="mailto:hoangtrungtamquan@gmail.com">✉ Mail: hoangtrungtamquan@gmail.com</a>
+  <a class="cbtn" href="https://zalo.me/0355524077" target="_blank" rel="noopener">💬 Zalo: 0355524077</a>
+ </div>
+</footer>
 <div id="pv" hidden><div class="pvc"><div class="pvh"><b>Xem trước ảnh xuất</b><button id="pvx" title="Đóng (Esc)">✕</button></div><div class="pvb"><img id="pvimg" alt="Xem trước"></div><div class="pvh"><span class="hint" id="pvinfo" style="margin:0"></span><button id="pvdl" class="p">⬇ Tải xuống</button></div></div></div>
 <script>
 const S=60,P=50,$=id=>document.getElementById(id);
