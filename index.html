@@ -41,7 +41,8 @@ button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.d{color:#
 #sp{position:absolute;left:10px;top:54px;z-index:5;width:280px;max-width:calc(100% - 20px);max-height:calc(100% - 70px);overflow:auto;padding:10px;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 2px 8px #0003}
 .spr{display:flex;align-items:center;gap:6px;margin-bottom:6px}.spr label.chk{flex:1;min-width:0;min-height:30px}.spr label.chk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spr input[type=number]{width:72px;flex:0 0 72px}
 .b3 button{padding:5px 9px;font-size:13px}.b3 label.chk{min-height:0;padding:0 6px}
-.b3 .ib,.b3 label.ib{width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);cursor:pointer;position:relative}.b3 label.ib input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}.b3 .ib.p,.b3 label.ib.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+.b3 .ib,.b3 label.ib{width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);cursor:pointer;position:relative}.b3 label.ib{min-width:0;flex:0 0 38px;margin:0}.b3 #b3tg{display:none}.b3 label.ib input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}.b3 .ib.p,.b3 label.ib.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+#b2bar{max-width:none}#b2bar .ib{display:inline-flex!important}
 .zb{position:absolute;right:10px;bottom:10px;display:flex;gap:2px;padding:3px;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 2px 8px #0003}
 .zb button{min-width:36px;padding:5px 8px;border:0;background:none;font-size:16px}.zb #zl{min-width:60px;font-size:12px;color:var(--mut)}
 .list div{display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:8px;cursor:pointer}
@@ -56,6 +57,14 @@ details summary{cursor:pointer;font-weight:600;font-size:13px;padding:2px 0}deta
 footer.contact{margin:0 12px 16px}
 .cbtn{display:inline-block;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ac);text-decoration:none;font-weight:600;overflow-wrap:anywhere}
 @media(max-width:860px){
+ .top h1{font-size:14px}.seg .tl{display:none}.seg button{padding:5px 10px;min-height:34px}
+ .vsw{left:6px;top:6px}.vsw button{padding:3px 10px;min-height:32px;font-size:13px}
+ .b3{right:6px;top:6px;max-width:calc(100% - 100px);padding:3px;gap:3px}
+ .b3 #b3tg{display:inline-flex}.b3 .ib{width:36px;height:36px;min-height:0}.b3 label.ib{flex-basis:36px}
+ .b3:not(.open) .ib:not(#b3tg){display:none}.b3:not(.open){padding:2px}
+ .zb{right:6px;bottom:6px;padding:2px}.zb button{min-width:34px;min-height:34px;padding:2px 6px}.zb #zl,.zb #zin,.zb #zout{display:none}
+ #sp{left:6px;top:50px;width:calc(100% - 12px);max-height:55%}
+ #th2{font-size:12px;padding:5px 8px;margin-top:6px}
  .app{grid-template-columns:minmax(0,1fr);padding:8px;gap:8px;padding-bottom:88px}
  .rail{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:30;flex-direction:row;overflow-x:auto;border-radius:0;border-width:1px 0 0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:4px}
  .rail button{flex:1 0 54px;min-height:50px}.rail .sep{width:1px;height:auto;margin:4px 2px}
@@ -71,7 +80,7 @@ footer.contact{margin:0 12px 16px}
 .pvb{overflow:auto;background:#8884;border-radius:8px;padding:8px;text-align:center;min-height:0}
 .pvb img{max-width:100%;max-height:70vh;background:#fff;box-shadow:0 2px 12px #0004}
 </style></head><body>
-<header class="top"><h1>Sơ đồ khối mặt bằng</h1><div class="seg" id="thb" role="group" aria-label="Giao diện"><button data-th="light" title="Giao diện sáng">☀ Sáng</button><button data-th="dark" title="Giao diện tối">🌙 Tối</button><button data-th="auto" title="Theo thiết bị">◐ Tự động</button></div></header>
+<header class="top"><h1>Sơ đồ khối mặt bằng</h1><div class="seg" id="thb" role="group" aria-label="Giao diện"><button data-th="light" title="Giao diện sáng">☀<span class="tl"> Sáng</span></button><button data-th="dark" title="Giao diện tối">🌙<span class="tl"> Tối</span></button><button data-th="auto" title="Theo thiết bị">◐<span class="tl"> Tự động</span></button></div></header>
 <div class="app">
 <nav class="card rail" id="tools" aria-label="Công cụ">
  <button data-t="sel" class="p" title="Chọn / di chuyển"><i>☝</i>Chọn</button>
@@ -80,6 +89,7 @@ footer.contact{margin:0 12px 16px}
  <button data-t="tri" title="Vẽ tam giác"><i>△</i>Tam giác</button>
  <button data-t="line" title="Vẽ nét thẳng"><i>╱</i>Thẳng</button>
  <button data-t="curve" title="Vẽ nét cong"><i>◠</i>Cong</button>
+ <button data-t="trim" title="Cắt (Trim): bấm vào đoạn nét thừa để cắt tới giao điểm gần nhất"><i>✂</i>Cắt</button>
  <span class="sep"></span>
  <button id="undo" title="Hoàn tác (Ctrl+Z)" disabled><i>↶</i>Hoàn tác</button>
  <button id="redo" title="Làm lại (Ctrl+Y)" disabled><i>↷</i>Làm lại</button>
@@ -96,7 +106,8 @@ footer.contact{margin:0 12px 16px}
    <div class="row" style="align-items:center;margin:8px 0 0"><span style="font-size:12px;color:var(--mut)">Hiện kích thước:</span><label class="chk"><input type="checkbox" id="sdl" checked>Đất</label><label class="chk"><input type="checkbox" id="sdb" checked>Khối</label><label class="chk"><input type="checkbox" id="sdn" checked>Nét</label></div>
   </details>
   <div class="cvw"><svg id="cv"></svg><div class="vsw"><button id="m2" class="p">2D</button><button id="m3">3D</button></div>
-  <div id="v3" hidden><canvas id="c3"></canvas><canvas id="c3l"></canvas><div class="b3"><button data-v="p" class="ib" title="Phối cảnh (xoay 3D)" aria-label="Phối cảnh (xoay 3D)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></button><button data-v="t" class="ib" title="Nhìn từ trên xuống" aria-label="Nhìn từ trên xuống"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h9M13 4v10M13 14h7"/></svg></button><button data-v="f" class="ib" title="Nhìn mặt trước" aria-label="Nhìn mặt trước"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20V8l7-4 7 4v12M10 20v-6h4v6"/></svg></button><button id="b3fit" class="ib" title="Vừa khung" aria-label="Vừa khung"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="b3sp" class="ib" title="Chồng nhiều phương án / xếp tầng" aria-label="Chồng nhiều phương án / xếp tầng"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg></button><label class="ib" title="Hiện / ẩn nhãn tên khu vực"><input type="checkbox" id="b3lb" checked><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.2"/></svg></label><button id="b3shot" class="ib" title="Chụp ảnh" aria-label="Chụp ảnh"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button></div>
+  <div class="b3" id="b2bar"><button id="zax" class="ib" title="Bật / tắt trục toạ độ Oxy" aria-label="Bật / tắt trục toạ độ Oxy"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3M12 3l-2.5 3M12 3l2.5 3M3 12h18M21 12l-3-2.5M21 12l-3 2.5M4 20l8-8M4 20l.5-3M4 20l3-.5"/></svg></button></div>
+  <div id="v3" hidden><canvas id="c3"></canvas><canvas id="c3l"></canvas><div class="b3"><button id="b3tg" class="ib" title="Công cụ 3D" aria-label="Công cụ 3D" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><button data-v="p" class="ib" title="Phối cảnh (xoay 3D)" aria-label="Phối cảnh (xoay 3D)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></button><button id="b3fit" class="ib" title="Vừa khung" aria-label="Vừa khung"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="b3sp" class="ib" title="Chồng nhiều phương án / xếp tầng" aria-label="Chồng nhiều phương án / xếp tầng"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg></button><label class="ib" title="Hiện / ẩn nhãn tên khu vực"><input type="checkbox" id="b3lb" checked><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.2"/></svg></label><button id="b3ax" class="ib" title="Bật / tắt trục toạ độ Oxyz" aria-label="Bật / tắt trục toạ độ Oxyz"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3M12 3l-2.5 3M12 3l2.5 3M3 12h18M21 12l-3-2.5M21 12l-3 2.5M4 20l8-8M4 20l.5-3M4 20l3-.5"/></svg></button></div>
   <div id="sp" hidden><b>Chồng phương án</b><div class="hint" style="margin:4px 0 8px">Tích chọn phương án để hiện cùng. Ô số là <b>cao độ nền (m)</b>: đặt <b>0</b> để chồng trùng mặt bằng (so sánh), hoặc cao hơn để xếp thành tầng. Danh sách đi từ tầng thấp lên cao khi bấm “Tự xếp tầng”. Bấm vào khối của phương án khác để mở phương án đó.</div><div id="splist"></div><div class="row" style="margin:8px 0 0"><button id="spauto" class="p" style="flex:1">Tự xếp tầng</button></div><label class="chk" style="margin-top:6px"><input type="checkbox" id="spfade">Làm mờ phương án khác</label></div></div><div class="zb"><button id="zout" title="Thu nhỏ">−</button><button id="zl" title="Về vừa khung">100%</button><button id="zin" title="Phóng to">+</button><button id="zfit" title="Vừa khung (phím Home)">⤢</button></div></div>
   <div id="th2"></div>
   <div id="penbar" hidden><button id="pbUndo">↩ Lùi 1 điểm</button><button id="pbClose" class="p">✓ Khép kín</button><button id="pbEnd">Kết thúc</button><button id="pbCancel" class="d">✕ Hủy</button></div>
@@ -144,7 +155,7 @@ footer.contact{margin:0 12px 16px}
 
  <section class="pane" data-pane="lot" hidden>
   <div class="row">
-   <label>Dạng đất<select id="mode"><option value="rect">Chữ nhật</option><option value="quad">Tứ giác (4 cạnh + 1 chéo)</option></select></label>
+   <label>Dạng đất<select id="mode"><option value="rect">Chữ nhật</option><option value="free">Tự do (vẽ bằng nét thẳng / cong)</option><option value="quad">Tứ giác (4 cạnh + 1 chéo)</option></select></label>
    <label>Khi đổi đường chéo<select id="lock"><option value="r">Giữ tỉ lệ</option><option value="w">Giữ ngang, đổi dọc</option><option value="h">Giữ dọc, đổi ngang</option></select></label>
   </div>
   <div class="row" id="rectF">
@@ -153,6 +164,7 @@ footer.contact{margin:0 12px 16px}
    <button type="button" id="swapLot" title="Đảo ngang và dọc">⇄</button>
    <label>Đường chéo (m)<input type="number" id="L" step="0.05" min="1"></label>
   </div>
+  <div id="freeF" style="display:none"><div class="row"><button id="lotDraw" class="p" style="flex:1">✏ Vẽ ranh đất</button><button id="lotClr" class="d">Xoá ranh</button></div><div class="hint">Bấm <b>Vẽ ranh đất</b> rồi dùng nét <b>Thẳng</b> / <b>Cong</b> (hoặc <b>Cắt</b> để tỉa nét thừa); khi các nét khép kín sẽ thành ranh đất. Kéo chấm tròn để chỉnh điểm, ô vuông để uốn cong. Ngang / Dọc ở trên là kích thước <b>khung vẽ</b>.</div></div>
   <div class="row" id="quadF" style="display:none">
    <label>Cạnh dưới (m)<input type="number" id="qa" step="0.05" min="1"></label>
    <label>Cạnh phải (m)<input type="number" id="qb" step="0.05" min="1"></label>
@@ -204,18 +216,22 @@ let st={mode:"rect",W:8,D:12,q:{a:8,b:12,c:8,d:12,e:14.42},b:[
 {n:"Phòng ngủ 1",x:4.95,y:5.65,w:3.05,h:4,c:PAL[0]},
 {n:"Phòng khách",x:0,y:7.35,w:4.95,h:4.65,c:PAL[3]},
 {n:"Phòng thờ",x:4.95,y:9.65,w:3.05,h:2.35,c:PAL[4]}],l:[]};
+let lotDraw=false,curTab="sel",lotKeep=false;
 let sel=0,drag=null,tool="sel",selL=-1,armed="",hist=[],redoSt=[],focusSnap="";
+let AXS={d2:false,d3:false};try{Object.assign(AXS,JSON.parse(localStorage.getItem("sdax")||"{}"))}catch(e){}const saveAx=()=>{try{localStorage.setItem("sdax",JSON.stringify(AXS))}catch(e){}};
 let SHOWD={l:1,b:1,n:1};try{Object.assign(SHOWD,JSON.parse(localStorage.getItem("sdv")||"{}"))}catch(e){}
 const f=v=>(Math.round(v*100)/100).toString().replace(".",",");
-const UN="m",K=1;let dim={vw:0,vh:0},pen=null;const fu=v=>f(v*K);
+const UN="m",K=1;let dim={vw:0,vh:0},pen=null,axRng=null,axPend=false;const fu=v=>f(v*K);
 /* Khung nhìn (zoom/pan): fit=true thì tự vừa khung */
 const VW={fit:true,s:1,cx:0,cy:0};let pan=null,spaceDown=false;
 function viewSize(){const r=$("cv").getBoundingClientRect();return{W:r.width||1,H:r.height||1}}
 function fitS(){const{W,H}=viewSize();return dim.vw?Math.min(W/dim.vw,H/dim.vh):1}
 function applyView(){if(!dim.vw)return;const{W,H}=viewSize();
- if(VW.fit){VW.s=fitS();VW.cx=dim.vw/2;VW.cy=dim.vh/2}
+ if(VW.fit){VW.s=fitS();VW.cx=dim.cx;VW.cy=dim.cy}
  $("cv").setAttribute("viewBox",`${VW.cx-W/VW.s/2} ${VW.cy-H/VW.s/2} ${W/VW.s} ${H/VW.s}`);
- const z=$("zl");if(z)z.textContent=Math.round(VW.s/fitS()*100)+"%"}
+ const z=$("zl");if(z)z.textContent=Math.round(VW.s/fitS()*100)+"%";
+ if(AXS.d2&&axRng&&!axPend){const ew=W/VW.s,eh=H/VW.s,x0=VW.cx-ew/2,y0=VW.cy-eh/2;
+  if(Math.abs(Math.log(VW.s/axRng.s))>.3||x0<axRng.x0||x0+ew>axRng.x1||y0<axRng.y0||y0+eh>axRng.y1){axPend=true;requestAnimationFrame(()=>{axPend=false;draw()})}}}
 function panStart(e){if(!(e.button===1||(spaceDown&&e.button===0)))return false;
  e.preventDefault();applyView();VW.fit=false;pan={x:e.clientX,y:e.clientY,cx:VW.cx,cy:VW.cy};
  const c=$("cv");try{c.setPointerCapture(e.pointerId)}catch(x){}c.style.cursor="grabbing";return true}
@@ -263,10 +279,13 @@ function save(){try{localStorage.setItem("sdk",JSON.stringify(st))}catch(e){}
 try{const r=localStorage.getItem("sdk");if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.b))st=o}}catch(e){}
 st.mode=st.mode||"rect";st.l=st.l||[];st.q=st.q||{a:st.W,b:st.D,c:st.W,d:st.D,e:Math.hypot(st.W,st.D)};
 
+function flatNodes(n){const o=[];n.forEach((a,i)=>{const b=n[(i+1)%n.length];o.push([a.x,a.y]);if(a.c)for(let t=1;t<16;t++){const u=t/16,k0=(1-u)*(1-u),k1=2*u*(1-u),k2=u*u;o.push([k0*a.x+k1*a.c[0]+k2*b.x,k0*a.y+k1*a.c[1]+k2*b.y])}});return o}
 function geo(){
  const R=()=>({pts:[[0,st.D],[st.W,st.D],[st.W,0],[0,0]],W:st.W,D:st.D,area:st.W*st.D});
  const er=$("lerr");er.textContent="";
  if(st.mode==="rect")return R();
+ if(st.mode==="free"){const n=st.fp;if(!n||n.length<3)return R();const pts=flatNodes(n);let A=0;pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length];A+=p[0]*q[1]-q[0]*p[1]});
+  return{pts,W:Math.max(st.W,...pts.map(p=>p[0])),D:Math.max(st.D,...pts.map(p=>p[1])),area:Math.abs(A)/2}}
  const {a,b,c,d,e}=st.q,x=(e*e-b*b+a*a)/(2*a),y2=e*e-x*x,t=(d*d-c*c+e*e)/(2*e),h2=d*d-t*t;
  if(y2<=0||h2<0){er.textContent="Các cạnh không tạo được tứ giác, hãy chỉnh lại số đo.";return geo.last||R()}
  const y=Math.sqrt(y2),h=Math.sqrt(h2),ux=x/e,uy=y/e;
@@ -278,7 +297,9 @@ function geo(){
 }
 
 function draw(forExport=false){
- const gm=geo(),W=gm.W,D=gm.D,vw=W*S+2*P,vh=D*S+2*P+24,cv=$("cv");dim={vw,vh};
+ const gm=geo(),W=gm.W,D=gm.D,cv=$("cv");
+ let mnX=0,mnY=0,mxX=W,mxY=D;st.b.forEach(b=>{if(b.k)return;mnX=Math.min(mnX,b.x);mnY=Math.min(mnY,b.y);mxX=Math.max(mxX,b.x+b.w);mxY=Math.max(mxY,b.y+b.h)});
+ const vw=(mxX-mnX)*S+2*P,vh=(mxY-mnY)*S+2*P+24;dim={vw,vh,cx:P+(mnX+mxX)/2*S,cy:P+(mnY+mxY)/2*S+12,ox:-mnX*S,oy:-mnY*S};
  applyView();const HK=VW.fit?1:Math.max(.05,Math.min(8,fitS()/VW.s));
  let g="",st2=getComputedStyle(document.documentElement);
  const lt=forExport==="paper",V=(n,d)=>lt?d:(st2.getPropertyValue(n).trim()||d);
@@ -289,8 +310,12 @@ function draw(forExport=false){
  const ac=V("--ac","#2f6fed");
  for(let i=0;i<=W;i++)g+=`<line x1="${P+i*S}" y1="${P}" x2="${P+i*S}" y2="${P+D*S}" stroke="${grid}"/>`;
  for(let j=0;j<=D;j++)g+=`<line x1="${P}" y1="${P+j*S}" x2="${P+W*S}" y2="${P+j*S}" stroke="${grid}"/>`;
- const pt=gm.pts;
- g+=`<polygon points="${pt.map(p=>(P+p[0]*S)+","+(P+p[1]*S)).join(" ")}" fill="none" stroke="${tx}" stroke-width="2" stroke-dasharray="8 4"/>`;
+ const pt=gm.pts,lotOn=!forExport&&curTab==="lot";
+ const lb0=$("lotDraw");if(lb0)lb0.textContent=lotDraw?"✕ Dừng vẽ ranh":"✏ Vẽ ranh đất";
+ g+=`<polygon points="${pt.map(p=>(P+p[0]*S)+","+(P+p[1]*S)).join(" ")}" fill="${lotOn?"#e8742a22":"none"}" stroke="${lotOn?"#e8742a":tx}" stroke-width="${lotOn?3.5:2}"${lotOn?"":' stroke-dasharray="8 4"'} stroke-linejoin="round" pointer-events="none"/>`;
+ if(st.mode==="free"&&st.fp&&st.fp.length>=3&&SHOWD.l){const N=st.fp,ccx=N.reduce((u,n)=>u+n.x,0)/N.length,ccy=N.reduce((u,n)=>u+n.y,0)/N.length;
+  N.forEach((a,i)=>{if(a.c)return;const b=N[(i+1)%N.length],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=mx-ccx,dy=my-ccy,dl=Math.hypot(dx,dy)||1;
+   g+=`<text x="${P+mx*S+dx/dl*16}" y="${P+my*S+dy/dl*16+4}" text-anchor="middle" font-size="12" fill="${mut}" pointer-events="none">${fu(Math.hypot(a.x-b.x,a.y-b.y))} ${UN}</text>`})}
  if(st.mode==="quad"){
   const cx0=pt.reduce((s,p)=>s+p[0],0)/4,cy0=pt.reduce((s,p)=>s+p[1],0)/4;
   pt.forEach((p,i)=>{const q=pt[(i+1)%4],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,L=Math.hypot(p[0]-q[0],p[1]-q[1]),dx=mx-cx0,dy=my-cy0,dl=Math.hypot(dx,dy)||1;
@@ -302,8 +327,9 @@ function draw(forExport=false){
   if(SHOWD.l)g+=`<text transform="translate(${P-26},${P+D*S/2}) rotate(-90)" text-anchor="middle" font-size="14" fill="${mut}">${fu(D)} ${UN}</text>`;
   g+=`<rect x="${P}" y="${P+D*S+4}" width="${W*S}" height="3" fill="#e8742a"/>`;
  }
- if(SHOWD.l)g+=`<text x="${P+W*S/2}" y="${P+D*S+30}" text-anchor="middle" font-size="13" font-weight="600" fill="#e8742a">${fu(st.mode==="rect"?W:st.q.a)} ${UN}</text>`;
+ if(SHOWD.l&&st.mode!=="free")g+=`<text x="${P+W*S/2}" y="${P+D*S+30}" text-anchor="middle" font-size="13" font-weight="600" fill="#e8742a">${fu(st.mode==="rect"?W:st.q.a)} ${UN}</text>`;
 
+ if(lotOn)g+=`<g opacity=".25">`;
  st.b.forEach((b,i)=>{
   const x=P+b.x*S,y=P+b.y*S,w=b.w*S,h=b.h*S,on=!forExport&&i===sel&&selL<0;
   let fs=Math.max(8,Math.min(15,w/7,h/4));
@@ -321,15 +347,43 @@ function draw(forExport=false){
   g+=`</g>`;
  });
 
+ if(lotOn)g+=`</g>`;
  st.l.forEach((L,i)=>{const A=L.a,B=L.b,d=L.t==="curve"?`M${P+A[0]*S},${P+A[1]*S} Q${P+L.q[0]*S},${P+L.q[1]*S} ${P+B[0]*S},${P+B[1]*S}`:`M${P+A[0]*S},${P+A[1]*S} L${P+B[0]*S},${P+B[1]*S}`;
   g+=`<g data-l="${i}"><path d="${d}" fill="none" stroke="transparent" stroke-width="18" style="cursor:move"/><path d="${d}" fill="none" stroke="${L.c}" stroke-width="${L.w}" stroke-linecap="round" pointer-events="none"/>`;
   if(L.t!=="curve"&&SHOWD.n&&!L.hd)g+=`<text x="${P+(A[0]+B[0])/2*S}" y="${P+(A[1]+B[1])/2*S-8}" text-anchor="middle" font-size="12" fill="${mut}" stroke="${bg}" stroke-width="3" paint-order="stroke" pointer-events="none">${fu(Math.hypot(A[0]-B[0],A[1]-B[1]))} ${UN}</text>`;
   g+=`</g>`});
 
+ if(!forExport&&AXS.d2){const ao=axO(),X0=P+ao.x*S,Y0=P+ao.y*S,xc="#e5484d",yc="#2fa84f",
+   vw0=VW.cx-viewSize().W/VW.s/2,vh0=VW.cy-viewSize().H/VW.s/2,ew=viewSize().W/VW.s,eh=viewSize().H/VW.s,
+   vx0=vw0,vx1=vw0+ew,vy0=vh0,vy1=vh0+eh,ax0=vx0-ew,ax1=vx1+ew,ay0=vy0-eh,ay1=vy1+eh;
+   axRng={s:VW.s,x0:ax0,x1:ax1,y0:ay0,y1:ay1};
+   const ln=(a,b,c,d,col,dash)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${(dash?1.3:1.8)*HK}"${dash?` stroke-dasharray="${7*HK} ${5*HK}" opacity=".75"`:""}/>`;
+   let stp=.1;for(const q of [.1,.2,.5,1,2,5,10,20,50,100,200,500,1000,2000,5000]){stp=q;if(q*S*VW.s>=36)break}
+   const dec=stp<1?1:0,nf=v=>String(+v.toFixed(dec)).replace(".",",");
+  g+=`<g pointer-events="none" font-size="${10*HK}" font-family="system-ui,sans-serif">`;
+  g+=ln(X0,Y0,ax1,Y0,xc)+ln(ax0,Y0,X0,Y0,xc,1)+ln(X0,Y0,X0,ay1,yc)+ln(X0,ay0,X0,Y0,yc,1);
+  g+=`<polygon points="${vx1},${Y0} ${vx1-10*HK},${Y0-4*HK} ${vx1-10*HK},${Y0+4*HK}" fill="${xc}"/><polygon points="${X0},${vy1} ${X0-4*HK},${vy1-10*HK} ${X0+4*HK},${vy1-10*HK}" fill="${yc}"/>`;
+  for(let k=Math.ceil((ax0-X0)/S/stp);k<=Math.floor((ax1-X0)/S/stp);k++){if(!k)continue;const px=X0+k*stp*S;
+   g+=`<line x1="${px}" y1="${Y0-4*HK}" x2="${px}" y2="${Y0+4*HK}" stroke="${xc}"/><text x="${px}" y="${Y0-8*HK}" text-anchor="middle" fill="${xc}">${nf(k*stp)}</text>`}
+  for(let k=Math.ceil((ay0-Y0)/S/stp);k<=Math.floor((ay1-Y0)/S/stp);k++){if(!k)continue;const py=Y0+k*stp*S;
+   g+=`<line x1="${X0-4*HK}" y1="${py}" x2="${X0+4*HK}" y2="${py}" stroke="${yc}"/><text x="${X0-8*HK}" y="${py+3*HK}" text-anchor="end" fill="${yc}">${nf(k*stp)}</text>`}
+  g+=`<g font-size="${13*HK}" font-weight="700"><text x="${vx1-14*HK}" y="${Y0+20*HK}" text-anchor="end" fill="${xc}">+X</text><text x="${vx0+14*HK}" y="${Y0+20*HK}" fill="${xc}">−X</text><text x="${X0+10*HK}" y="${vy1-14*HK}" fill="${yc}">+Y</text><text x="${X0+10*HK}" y="${vy0+22*HK}" fill="${yc}">−Y</text><text x="${X0-8*HK}" y="${Y0-8*HK}" text-anchor="end" fill="${tx}">O</text></g></g>`+axLayer2D(X0,Y0,ax0,ax1,ay0,ay1,HK,tx,bg)}
  if(!forExport&&selL>=0&&st.l[selL]){const L=st.l[selL];g+=`<g data-l="${selL}">`;
   if(L.t==="curve")g+=`<polyline points="${P+L.a[0]*S},${P+L.a[1]*S} ${P+L.q[0]*S},${P+L.q[1]*S} ${P+L.b[0]*S},${P+L.b[1]*S}" fill="none" stroke="${ac}" stroke-dasharray="4 4" pointer-events="none"/><rect class="lh" data-p="q" x="${P+L.q[0]*S-5*HK}" y="${P+L.q[1]*S-5*HK}" width="${10*HK}" height="${10*HK}" fill="#fff" stroke="${ac}" stroke-width="${3*HK}"/>`;
   ["a","b"].forEach(k=>g+=`<circle class="lh" data-p="${k}" cx="${P+L[k][0]*S}" cy="${P+L[k][1]*S}" r="${6.5*HK}" fill="#fff" stroke="${ac}" stroke-width="${3*HK}"/>`);g+=`</g>`}
 
+ if(!forExport&&drag&&drag.m==="m"&&drag.ax&&drag.box0){
+  const o=drag.box0,b=st.b[sel],hz=drag.ax==="h",ocx=P+(o.x+o.w/2)*S,ocy=P+(o.y+o.h/2)*S,ncx=P+(b.x+b.w/2)*S,ncy=P+(b.y+b.h/2)*S,dd=hz?b.x-o.x:b.y-o.y;
+  g+=`<g pointer-events="none"><rect x="${P+o.x*S}" y="${P+o.y*S}" width="${o.w*S}" height="${o.h*S}" fill="none" stroke="${ac}" stroke-width="${1.2*HK}" stroke-dasharray="${5*HK} ${4*HK}" opacity=".6"/>`;
+  g+=hz?`<line x1="${ocx-4000}" y1="${ocy}" x2="${ocx+4000}" y2="${ocy}" stroke="${ac}" stroke-width="${1.2*HK}" stroke-dasharray="${8*HK} ${4*HK}"/><line x1="${P+o.x*S}" y1="${P+o.y*S-4000}" x2="${P+o.x*S}" y2="${P+o.y*S+4000}" stroke="${ac}" stroke-width="${1*HK}" stroke-dasharray="${3*HK} ${4*HK}" opacity=".5"/>`
+   :`<line x1="${ocx}" y1="${ocy-4000}" x2="${ocx}" y2="${ocy+4000}" stroke="${ac}" stroke-width="${1.2*HK}" stroke-dasharray="${8*HK} ${4*HK}"/><line x1="${P+o.x*S-4000}" y1="${P+o.y*S}" x2="${P+o.x*S+4000}" y2="${P+o.y*S}" stroke="${ac}" stroke-width="${1*HK}" stroke-dasharray="${3*HK} ${4*HK}" opacity=".5"/>`;
+  if(Math.abs(dd)>0.005)g+=`<circle cx="${ocx}" cy="${ocy}" r="${3.5*HK}" fill="${ac}"/><circle cx="${ncx}" cy="${ncy}" r="${3.5*HK}" fill="${ac}"/><text x="${hz?(ocx+ncx)/2:ncx+10*HK}" y="${hz?ocy-8*HK:(ocy+ncy)/2}" text-anchor="${hz?"middle":"start"}" font-size="${13*HK}" font-weight="600" fill="${ac}" stroke="${bg}" stroke-width="${3*HK}" paint-order="stroke">${fu(Math.abs(dd))} ${UN}</text>`;
+  g+=`</g>`}
+ if(!forExport&&drag&&drag.m==="v"&&drag.guide){g+=`<g transform="rotate(${drag.r||0} ${P+drag.c0.x*S} ${P+drag.c0.y*S})" pointer-events="none">`;
+  drag.guide.forEach(G=>{const gx=P+G.x*S,gy=P+G.y*S;g+=`<line x1="${G.h?gx-4000:gx}" y1="${G.h?gy:gy-4000}" x2="${G.h?gx+4000:gx}" y2="${G.h?gy:gy+4000}" stroke="${ac}" stroke-width="1.2" stroke-dasharray="10 4 2 4"/><circle cx="${gx}" cy="${gy}" r="4" fill="none" stroke="${ac}" stroke-width="1.5"/>`});g+=`</g>`}
+ if(lotOn&&st.mode==="free"&&st.fp&&!pen)st.fp.forEach((a,i)=>{
+  if(a.c)g+=`<rect class="fh" data-fi="${i}" data-fk="c" x="${P+a.c[0]*S-5*HK}" y="${P+a.c[1]*S-5*HK}" width="${10*HK}" height="${10*HK}" fill="#fff" stroke="#e8742a" stroke-width="${2.5*HK}" style="cursor:move"/>`;
+  g+=`<circle class="fh" data-fi="${i}" data-fk="n" cx="${P+a.x*S}" cy="${P+a.y*S}" r="${6.5*HK}" fill="#fff" stroke="#e8742a" stroke-width="${3*HK}" style="cursor:move"/>`});
  if(!forExport&&drag&&drag.m==="new"){const gs=`fill="none" stroke="${ac}" stroke-width="2" stroke-dasharray="6 4" pointer-events="none"`;
   g+=tool==="line"||tool==="curve"?`<line x1="${P+drag.sx*S}" y1="${P+drag.sy*S}" x2="${P+drag.ex*S}" y2="${P+drag.ey*S}" ${gs}/>`:`<rect x="${P+Math.min(drag.sx,drag.ex)*S}" y="${P+Math.min(drag.sy,drag.ey)*S}" width="${Math.abs(drag.ex-drag.sx)*S}" height="${Math.abs(drag.ey-drag.sy)*S}" ${gs}/>`}
 
@@ -342,19 +396,22 @@ function draw(forExport=false){
   if(pen.cur){const a=N[N.length-1],dx=pen.cur.x-a.x,dy=pen.cur.y-a.y,ln=Math.hypot(dx,dy);if(ln>0.01)g+=`<text x="${P+(a.x+pen.cur.x)/2*S}" y="${P+(a.y+pen.cur.y)/2*S-8}" text-anchor="middle" font-size="12" fill="${ac}" stroke="${bg}" stroke-width="3" paint-order="stroke" pointer-events="none">${fu(ln)} ${UN} · ${f(Math.atan2(dy,dx)*180/Math.PI)}°</text>`}
   N.forEach((n,i)=>g+=`<circle cx="${P+n.x*S}" cy="${P+n.y*S}" r="${(i?4:7)*HK}" fill="${i?"#fff":ac}" stroke="${ac}" stroke-width="${2*HK}" pointer-events="none"/>`)}
  const sb=st.b[sel];
- if(!forExport&&sb&&!sb.k&&selL<0){
+ if(!forExport&&sb&&!sb.k&&selL<0&&!lotOn){
   const x=P+sb.x*S,y=P+sb.y*S,w=sb.w*S,h=sb.h*S,cx=x+w/2,cy=y+h/2,ang=sb.r||0;
   const cu={nw:"nwse",se:"nwse",ne:"nesw",sw:"nesw",n:"ns",s:"ns",e:"ew",w:"ew"};
   g+=`<g data-i="${sel}"${ang?` transform="rotate(${ang} ${cx} ${cy})"`:""}>`;
   g+=`<line x1="${cx}" y1="${y}" x2="${cx}" y2="${y-22*HK}" stroke="${ac}" stroke-width="${1.5*HK}"/>`;
   g+=`<circle class="rot" cx="${cx}" cy="${y-24*HK}" r="${6.5*HK}" fill="#fff" stroke="${ac}" stroke-width="${2*HK}" style="cursor:grab"/>`;
-  [["nw",x,y],["n",x+w/2,y],["ne",x+w,y],["e",x+w,y+h/2],["se",x+w,y+h],["s",x+w/2,y+h],["sw",x,y+h],["w",x,y+h/2]].forEach(([k,hx,hy])=>{
+  if(sb.t==="path"){const NP=sb.pp.length;sb.pp.forEach((a,i)=>{const m=sb.pp[(i+1)%NP],mu=a.c?.25*a.u+.5*a.c[0]+.25*m.u:(a.u+m.u)/2,mv=a.c?.25*a.v+.5*a.c[1]+.25*m.v:(a.v+m.v)/2;
+   g+=`<rect class="eh" data-e="${i}" x="${x+mu*w-6*HK}" y="${y+mv*h-6*HK}" width="${12*HK}" height="${12*HK}" rx="${3*HK}" fill="#fff" stroke="${ac}" stroke-width="${2.5*HK}" style="cursor:move"/>`});
+   sb.pp.forEach((a,i)=>{g+=`<circle class="vh" data-e="${i}" cx="${x+a.u*w}" cy="${y+a.v*h}" r="${6.5*HK}" fill="#fff" stroke="${ac}" stroke-width="${3*HK}" style="cursor:move"/>`})}
+  else [["nw",x,y],["n",x+w/2,y],["ne",x+w,y],["e",x+w,y+h/2],["se",x+w,y+h],["s",x+w/2,y+h],["sw",x,y+h],["w",x,y+h/2]].forEach(([k,hx,hy])=>{
    const c=k.length===2,v=k==="n"||k==="s";
    g+=c?`<circle class="rz" data-h="${k}" cx="${hx}" cy="${hy}" r="${6.5*HK}" fill="#fff" stroke="${ac}" stroke-width="${2*HK}" style="cursor:${cu[k]}-resize"/>`
    :`<rect class="rz" data-h="${k}" x="${hx-(v?9:3)*HK}" y="${hy-(v?3:9)*HK}" width="${(v?18:6)*HK}" height="${(v?6:18)*HK}" rx="${3*HK}" fill="#fff" stroke="${ac}" stroke-width="${1.5*HK}" style="cursor:${cu[k]}-resize"/>`});
   g+=`</g>`;
  }
- if(forExport)return{g,vw,vh};
+ if(forExport)return{g:(dim.ox||dim.oy)?`<g transform="translate(${dim.ox},${dim.oy})">${g}</g>`:g,vw,vh};
  cv.innerHTML=g;updInfo();
 
  let tot=0,built=0;
@@ -394,32 +451,96 @@ function snapEdge(val,targets){
  return best;
 }
 function toLocal(p,c,rad){const dx=p.x-c.x,dy=p.y-c.y,cs=Math.cos(rad),si=Math.sin(rad);return{x:dx*cs+dy*si,y:-dx*si+dy*cs}}
+/* ===== Trục toạ độ kéo được + bắt điểm O vào góc vuông ===== */
+let axHi=null;
+const axO=()=>st.o&&isFinite(st.o.x)&&isFinite(st.o.y)?st.o:{x:0,y:0};
+function axCorners(){
+ const out=[],poly=pts=>{const n=pts.length;pts.forEach((p,i)=>{const a=pts[(i+n-1)%n],b=pts[(i+1)%n],ux=a[0]-p[0],uy=a[1]-p[1],vx=b[0]-p[0],vy=b[1]-p[1],l=Math.hypot(ux,uy)*Math.hypot(vx,vy);if(l>1e-6&&Math.abs(ux*vx+uy*vy)/l<0.02)out.push([p[0],p[1]])})};
+ try{poly(geo().pts)}catch(e){}
+ st.b.forEach(b=>{if(b.t&&b.t!=="rect")return;const c={x:b.x+b.w/2,y:b.y+b.h/2},rad=(b.r||0)*Math.PI/180;
+  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([u,v])=>{const w=toWorld({x:u*b.w/2,y:v*b.h/2},c,rad);out.push([w.x,w.y])})});
+ return out}
+/* mode: "o" kéo điểm O · "x" kéo trục X (đổi y) · "y" kéo trục Y (đổi x) · tol: dung sai (m) */
+function axSnap(mode,x,y,tol){
+ const C=axCorners();let hit=null,bd=1e9;
+ if(mode==="o"){C.forEach(c=>{const d=Math.hypot(x-c[0],y-c[1]);if(d<tol*1.4&&d<bd){bd=d;hit=c}});
+  if(hit)return{x:hit[0],y:hit[1],c:hit};
+  let bx=x,by=y,dx=tol,dy=tol;C.forEach(c=>{if(Math.abs(x-c[0])<dx){dx=Math.abs(x-c[0]);bx=c[0]}if(Math.abs(y-c[1])<dy){dy=Math.abs(y-c[1]);by=c[1]}});
+  return{x:bx,y:by,c:null}}
+ const o=axO();
+ if(mode==="x"){C.forEach(c=>{const d=Math.abs(y-c[1]);if(d<tol&&d<bd){bd=d;hit=c}});
+  if(!hit)return{x,y,c:null};
+  return Math.abs(o.x-hit[0])<tol*1.4?{x:hit[0],y:hit[1],c:hit}:{x,y:hit[1],c:null}}
+ C.forEach(c=>{const d=Math.abs(x-c[0]);if(d<tol&&d<bd){bd=d;hit=c}});
+ if(!hit)return{x,y,c:null};
+ return Math.abs(o.y-hit[1])<tol*1.4?{x:hit[0],y:hit[1],c:hit}:{x:hit[0],y,c:null}}
+function axApply(mode,x,y,tol){
+ const r=axSnap(mode,x,y,tol);st.o={x:+r.x.toFixed(4),y:+r.y.toFixed(4)};axHi=r.c;save()}
+function axLayer2D(X0,Y0,ax0,ax1,ay0,ay1,HK,tx,bg){
+ const ac="#e8742a",o=axO();
+ let s=`<g fill="none" stroke="transparent" stroke-width="${12*HK}" pointer-events="stroke">`
+  +`<line class="axh" data-ax="x" x1="${ax0}" y1="${Y0}" x2="${ax1}" y2="${Y0}" style="cursor:ns-resize"/>`
+  +`<line class="axh" data-ax="y" x1="${X0}" y1="${ay0}" x2="${X0}" y2="${ay1}" style="cursor:ew-resize"/>`
+  +`<circle class="axh" data-ax="o" cx="${X0}" cy="${Y0}" r="${10*HK}" stroke="none" fill="transparent" pointer-events="all" style="cursor:move"/></g>`
+  +`<circle cx="${X0}" cy="${Y0}" r="${4.5*HK}" fill="${tx}" stroke="${bg}" stroke-width="${1.5*HK}" pointer-events="none"/>`;
+ if(drag&&drag.m==="ax"){
+  s+=`<text x="${X0+12*HK}" y="${Y0+22*HK}" font-size="${12*HK}" font-weight="600" fill="${ac}" stroke="${bg}" stroke-width="${3*HK}" paint-order="stroke" pointer-events="none">O (${fu(o.x)}; ${fu(o.y)}) ${UN}</text>`;
+  if(axHi)s+=`<circle cx="${P+axHi[0]*S}" cy="${P+axHi[1]*S}" r="${9*HK}" fill="none" stroke="${ac}" stroke-width="${2.5*HK}" pointer-events="none"/>`}
+ return s}
+function axDown2D(e){
+ const h=e.target.closest&&e.target.closest(".axh");if(!h)return false;
+ const p=pt(e),o=axO();drag={m:"ax",ax:h.dataset.ax,before:snapState(),dx:p.x-o.x,dy:p.y-o.y};axHi=null;
+ try{$("cv").setPointerCapture(e.pointerId)}catch(x){}return true}
+function axMove2D(p){
+ const d=drag,o=axO(),tol=12/(S*(VW.s||1));let x=o.x,y=o.y;
+ if(d.ax!=="x")x=sn(p.x-d.dx);if(d.ax!=="y")y=sn(p.y-d.dy);
+ axApply(d.ax,x,y,tol);draw()}
 function toWorld(l,c,rad){const cs=Math.cos(rad),si=Math.sin(rad);return{x:c.x+l.x*cs-l.y*si,y:c.y+l.x*si+l.y*cs}}
 
 $("cv").addEventListener("pointerdown",e=>{
  if(panStart(e))return;
+ if(AXS.d2&&tool==="sel"&&axDown2D(e))return;
+ if(tool==="trim"){trimAt(e);return}
  if(tool!=="sel"){const p=pt(e),ln=tool==="line"||tool==="curve";
   if(ln&&$("dm").value==="pen"){penDown(e,p);return}
   const q=ln?sp(p,-1,null,false):{x:sn(p.x),y:sn(p.y)};
   drag={m:"new",before:snapState(),sx:q.x,sy:q.y,ex:q.x,ey:q.y};$("cv").setPointerCapture(e.pointerId);return}
+ const fh=e.target.closest(".fh");if(fh){drag={m:"fp",before:snapState(),i:+fh.dataset.fi,k:fh.dataset.fk};$("cv").setPointerCapture(e.pointerId);return}
  const lh=e.target.closest("[data-l]");if(lh){selL=+lh.dataset.l;const p=pt(e);drag={m:"l",before:snapState(),h:e.target.dataset.p||"m",sx:p.x,sy:p.y,o:JSON.parse(JSON.stringify(st.l[selL]))};$("cv").setPointerCapture(e.pointerId);all();return}
  const g=e.target.closest("g[data-i]");if(!g){sel=-1;selL=-1;drag=null;all();return}
  sel=+g.dataset.i;selL=-1;const b=st.b[sel],p=pt(e);if(b.k){drag=null;all();return}
  const c0={x:b.x+b.w/2,y:b.y+b.h/2},rad=(b.r||0)*Math.PI/180;
- const mode=e.target.classList.contains("rot")?"rot":e.target.classList.contains("rz")?"r":"m";
- drag={m:mode,before:snapState(),hd:e.target.dataset.h||"",ox:p.x-b.x,oy:p.y-b.y,sx:p.x,sy:p.y,x:b.x,y:b.y,w:b.w,h:b.h,r:b.r||0,c0,rad,sp:toLocal(p,c0,rad)};
- $("cv").setPointerCapture(e.pointerId);all();
+ const mode=e.target.classList.contains("eh")?"e":e.target.classList.contains("vh")?"v":e.target.classList.contains("rot")?"rot":e.target.classList.contains("rz")?"r":"m";
+ drag={m:mode,before:snapState(),hd:e.target.dataset.h||"",ei:+(e.target.dataset.e||0),pp0:b.pp?JSON.parse(JSON.stringify(b.pp)):null,box0:{x:b.x,y:b.y,w:b.w,h:b.h},ox:p.x-b.x,oy:p.y-b.y,sx:p.x,sy:p.y,x:b.x,y:b.y,w:b.w,h:b.h,r:b.r||0,c0,rad,sp:toLocal(p,c0,rad)};
+ $("cv").setPointerCapture(e.pointerId);if(mode==="m"&&VW.fit){applyView();VW.fit=false}all();
 });
 
 $("cv").addEventListener("pointermove",e=>{
  if(pan)return;
+ if(drag&&drag.m==="ax"){axMove2D(pt(e));return}
  if(pen&&(!drag||drag.m==="pen")){const n=pen.nodes,q=pt(e);
   if(drag){pen.cur=null;if(tool==="curve"&&n.length>=2&&Math.hypot(q.x-n[n.length-1].x,q.y-n[n.length-1].y)>0.15)n[n.length-2].c=[sn(q.x),sn(q.y)]}
   else pen.cur=sp(q,-1,n[n.length-1],e.shiftKey);
   draw();return}
  if(!drag)return;const b=st.b[sel],p=pt(e);
  if(drag.m==="new"){if(tool==="line"||tool==="curve"){const q=sp(p,-1,{x:drag.sx,y:drag.sy},e.shiftKey);drag.ex=q.x;drag.ey=q.y}else{drag.ex=sn(p.x);drag.ey=sn(p.y)}draw();return}
+ if(drag.m==="fp"){const a=st.fp[drag.i],qx=sn(p.x),qy=sn(p.y);if(drag.k==="c")a.c=[qx,qy];else{const dx=qx-a.x,dy=qy-a.y;a.x=qx;a.y=qy;if(a.c)a.c=[a.c[0]+dx,a.c[1]+dy]}all();return}
  if(drag.m==="l"){moveL(p,e.shiftKey);all();return}
+ if(drag.m==="v"&&drag.pp0){const bx=drag.box0,c0=drag.c0,cp=toLocal(p,c0,drag.rad),ab=drag.pp0.map(n=>({x:bx.x+n.u*bx.w,y:bx.y+n.v*bx.h,c:n.c?[bx.x+n.c[0]*bx.w,bx.y+n.c[1]*bx.h]:null}));
+  let vx=sn(c0.x+cp.x),vy=sn(c0.y+cp.y);const gd=[];let lkX=false,lkY=false;
+  if(e.shiftKey){const o=drag.pp0[drag.ei],ox=bx.x+o.u*bx.w,oy=bx.y+o.v*bx.h,hz=Math.abs(vx-ox)>=Math.abs(vy-oy);if(hz){vy=oy;lkY=true}else{vx=ox;lkX=true}gd.push({h:hz,x:ox,y:oy})}
+  const NB=ab.length,nbs=[ab[(drag.ei+NB-1)%NB],ab[(drag.ei+1)%NB]],tl=0.15;
+  nbs.forEach(q=>{if(!lkX&&Math.abs(vx-q.x)<tl)vx=q.x;if(!lkY&&Math.abs(vy-q.y)<tl)vy=q.y});
+  nbs.forEach(q=>{if(Math.abs(vx-q.x)<1e-6)gd.push({h:false,x:q.x,y:q.y});if(Math.abs(vy-q.y)<1e-6)gd.push({h:true,x:q.x,y:q.y})});
+  drag.guide=gd.length?gd:null;
+  ab[drag.ei].x=vx;ab[drag.ei].y=vy;setPath(b,ab,c0,drag.rad);all();return}
+ if(drag.m==="e"&&drag.pp0){const bx=drag.box0,N=drag.pp0.length,c0=drag.c0,cp=toLocal(p,c0,drag.rad),i=drag.ei,j=(i+1)%N;
+  const ab=drag.pp0.map(n=>({x:bx.x+n.u*bx.w,y:bx.y+n.v*bx.h,c:n.c?[bx.x+n.c[0]*bx.w,bx.y+n.c[1]*bx.h]:null})),a=ab[i],m=ab[j];
+  if(a.c){a.c=[(4*sn(c0.x+cp.x)-a.x-m.x)/2,(4*sn(c0.y+cp.y)-a.y-m.y)/2]}
+  else{const ex=m.x-a.x,ey=m.y-a.y,el=Math.hypot(ex,ey)||1,nx=-ey/el,ny=ex/el;let dl=(cp.x-drag.sp.x)*nx+(cp.y-drag.sp.y)*ny;
+   if(Math.abs(nx)>.9999)dl=(sn(a.x+dl*nx)-a.x)/nx;else if(Math.abs(ny)>.9999)dl=(sn(a.y+dl*ny)-a.y)/ny;
+   a.x+=nx*dl;a.y+=ny*dl;m.x+=nx*dl;m.y+=ny*dl}
+  setPath(b,ab,c0,drag.rad);all();return}
  if(drag.m==="rot"){
   let deg=Math.atan2(p.y-drag.c0.y,p.x-drag.c0.x)*180/Math.PI+90;
   while(deg>180)deg-=360;while(deg<=-180)deg+=360;
@@ -429,16 +550,22 @@ $("cv").addEventListener("pointermove",e=>{
   b.r=deg;all();return;
  }
  if(drag.m==="m"){
-  let nx=sn(p.x-drag.ox),ny=sn(p.y-drag.oy);
+  let nx=sn(p.x-drag.ox),ny=sn(p.y-drag.oy),lkX=false,lkY=false;
+  if(e.shiftKey){
+   const ddx=p.x-drag.sx,ddy=p.y-drag.sy;
+   if(!drag.ax&&Math.hypot(ddx,ddy)>0.05)drag.ax=Math.abs(ddx)>=Math.abs(ddy)?"h":"v";
+   if(drag.ax==="h"){ny=drag.box0.y;lkY=true}else if(drag.ax==="v"){nx=drag.box0.x;lkX=true}
+   else{nx=drag.box0.x;ny=drag.box0.y;lkX=lkY=true}
+  }else drag.ax="";
   if(!(b.r%360)){
    const gm=geo(),xs=[0,gm.W],ys=[0,gm.D];
    st.b.forEach((ob,oi)=>{if(oi!==sel&&!(ob.r%360)){xs.push(ob.x,ob.x+ob.w);ys.push(ob.y,ob.y+ob.h)}});
    const sxL=snapEdge(nx,xs),sxR=snapEdge(nx+b.w,xs)-b.w;
-   nx=Math.abs(sxL-nx)<=Math.abs(sxR-nx)?sxL:sxR;
+   if(!lkX)nx=Math.abs(sxL-nx)<=Math.abs(sxR-nx)?sxL:sxR;
    const syT=snapEdge(ny,ys),syB=snapEdge(ny+b.h,ys)-b.h;
-   ny=Math.abs(syT-ny)<=Math.abs(syB-ny)?syT:syB;
+   if(!lkY)ny=Math.abs(syT-ny)<=Math.abs(syB-ny)?syT:syB;
   }
-  b.x=Math.max(0,nx);b.y=Math.max(0,ny);
+  b.x=nx;b.y=ny;
  }else{
   const k=drag.hd,cp=toLocal(p,drag.c0,drag.rad),dlx=cp.x-drag.sp.x,dly=cp.y-drag.sp.y,mn=0.1;
   let L=-drag.w/2,R=drag.w/2,T=-drag.h/2,B=drag.h/2;
@@ -460,7 +587,7 @@ $("cv").addEventListener("pointermove",e=>{
  if(!drag)return;
  const bef=drag.before,m=drag.m,h=drag.h;
  if(m==="new")mk(drag);
- drag=null;
+ drag=null;if(m==="ax"){axHi=null;draw()}
  if(m==="l"&&(h==="a"||h==="b")&&$("dm").value==="join")autoClose(selL);
  pushHist(bef);
 }));
@@ -471,7 +598,7 @@ document.addEventListener("change",e=>{if(e.target.matches("input,select")&&focu
 $("ls").addEventListener("click",e=>{const d=e.target.closest("[data-i]");if(d){sel=+d.dataset.i;selL=-1;all()}});
 [["n","n"],["w","w"],["h","h"],["x","x"],["y","y"],["rot","r"],["c","c"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{
  const b=st.b[sel];if(!b)return;const v=e.target.value;
- if(k==="n"||k==="c")b[k]=v;else{const n=parseFloat(v);if(isNaN(n))return;b[k]=(k==="w"||k==="h")?Math.max(0.1,n):(k==="r"?n:Math.max(0,n))}
+ if(k==="n"||k==="c")b[k]=v;else{const n=parseFloat(v);if(isNaN(n))return;b[k]=(k==="w"||k==="h")?Math.max(0.1,n):(k==="r"||k==="x"||k==="y"?n:Math.max(0,n))}
  draw();save();if(k==="w"||k==="h")$("dg").value=+Math.hypot(b.w,b.h).toFixed(2);
 }));
 $("dash").addEventListener("change",e=>{const b=st.b[sel];if(b){b.dash=e.target.checked;all()}});
@@ -483,7 +610,7 @@ function byDiag(o,wk,hk,L){const lk=$("lock").value,w=o[wk],h=o[hk];
  if(L<=h)return false;o[wk]=Math.sqrt(L*L-h*h);return true}
 function lotFill(){$("W").value=+st.W.toFixed(2);$("D").value=+st.D.toFixed(2);$("L").value=+Math.hypot(st.W,st.D).toFixed(2);
  ["a","b","c","d","e"].forEach(k=>$("q"+k).value=+st.q[k].toFixed(2));
- $("rectF").style.display=st.mode==="rect"?"":"none";$("quadF").style.display=st.mode==="quad"?"":"none";$("mode").value=st.mode}
+ $("freeF").style.display=st.mode==="free"?"":"none";$("rectF").style.display=st.mode==="rect"||st.mode==="free"?"":"none";$("quadF").style.display=st.mode==="quad"?"":"none";$("mode").value=st.mode}
 ["W","D"].forEach(id=>$(id).addEventListener("input",e=>{const n=parseFloat(e.target.value);if(n>=1){st[id]=n;$("L").value=+Math.hypot(st.W,st.D).toFixed(2);draw();save()}}));
 $("swapLot").addEventListener("click",()=>{const before=snapState(),v=st.W;st.W=st.D;st.D=v;$("W").value=+st.W.toFixed(2);$("D").value=+st.D.toFixed(2);$("L").value=+Math.hypot(st.W,st.D).toFixed(2);pushHist(before);draw();save()});
 $("L").addEventListener("input",e=>{const n=parseFloat(e.target.value);if(n>1&&byDiag(st,"W","D",n)){$("W").value=+st.W.toFixed(2);$("D").value=+st.D.toFixed(2);draw();save()}});
@@ -521,7 +648,7 @@ function mk(d){const sx=d.sx,sy=d.sy;
  else{let x=Math.min(sx,d.ex),y=Math.min(sy,d.ey),w=Math.abs(d.ex-sx),h=Math.abs(d.ey-sy);if(w<0.3||h<0.3){x=sx;y=sy;w=3;h=3}
   const nm={rect:"Khu vực",ellipse:"Hình tròn",tri:"Tam giác"}[tool];
   st.b.push({t:tool,n:nm+" "+(st.b.length+1),x:Math.max(0,x),y:Math.max(0,y),w,h,r:0,c:PAL[st.b.length%PAL.length]});sel=st.b.length-1;selL=-1}
- setTool("sel");tab("sel");all()}
+ setTool(lotDraw||tool==="line"||tool==="curve"?tool:"sel");tab("sel");all()}
 $("lc").addEventListener("input",e=>{if(selL>=0){st.l[selL].c=e.target.value;draw();save()}});
 $("lw").addEventListener("input",e=>{const n=parseFloat(e.target.value);if(selL>=0&&n>0){st.l[selL].w=Math.min(12,n);draw();save()}});
 $("ldel").onclick=delSel;
@@ -549,13 +676,21 @@ function sp(p,skip,an,shift){let x=sn(p.x),y=sn(p.y);
  const m=mag(x,y,skip);
  if(m&&(!(shift&&an)||Math.abs(m.x-an.x)<1e-6||Math.abs(m.y-an.y)<1e-6)){x=m.x;y=m.y}
  return{x,y}}
-function mkPath(nodes){const pts=[],n=nodes.length;
+function mkPath(nodes){if(lotDraw){st.mode="free";st.fp=nodes.map(a=>({x:a.x,y:a.y,c:a.c?[a.c[0],a.c[1]]:null}));lotDraw=false;lotKeep=true;lotFill();return}
+ const pts=[],n=nodes.length;
  nodes.forEach((a,i)=>{const b=nodes[(i+1)%n];pts.push([a.x,a.y]);if(a.c)for(let t=1;t<16;t++){const u=t/16,k0=(1-u)*(1-u),k1=2*u*(1-u),k2=u*u;pts.push([k0*a.x+k1*a.c[0]+k2*b.x,k0*a.y+k1*a.c[1]+k2*b.y])}});
  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(0.01,Math.max(...xs)-x0),h=Math.max(0.01,Math.max(...ys)-y0);
  let A=0;pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length];A+=(p[0]-x0)/w*(q[1]-y0)/h-(q[0]-x0)/w*(p[1]-y0)/h});
  st.b.push({t:"path",n:"Khối "+(st.b.length+1),x:x0,y:y0,w,h,r:0,c:PAL[st.b.length%PAL.length],af:Math.abs(A)/2,
   pp:nodes.map(a=>({u:(a.x-x0)/w,v:(a.y-y0)/h,c:a.c?[(a.c[0]-x0)/w,(a.c[1]-y0)/h]:null}))});
  sel=st.b.length-1;selL=-1}
+function setPath(b,nodes,c0,rad){const pts=[],n=nodes.length;
+ nodes.forEach((a,i)=>{const q=nodes[(i+1)%n];pts.push([a.x,a.y]);if(a.c)for(let t=1;t<16;t++){const u=t/16,k0=(1-u)*(1-u),k1=2*u*(1-u),k2=u*u;pts.push([k0*a.x+k1*a.c[0]+k2*q.x,k0*a.y+k1*a.c[1]+k2*q.y])}});
+ const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);let x0=Math.min(...xs),y0=Math.min(...ys);const w=Math.max(0.01,Math.max(...xs)-x0),h=Math.max(0.01,Math.max(...ys)-y0);
+ let dx=0,dy=0;if(rad){const vx=c0.x-(x0+w/2),vy=c0.y-(y0+h/2),cs=Math.cos(rad),si=Math.sin(rad);dx=vx-(vx*cs-vy*si);dy=vy-(vx*si+vy*cs)}
+ x0+=dx;y0+=dy;let A=0;pts.forEach((q,i)=>{const r=pts[(i+1)%pts.length];A+=(q[0]-x0+dx)/w*(r[1]-y0+dy)/h-(r[0]-x0+dx)/w*(q[1]-y0+dy)/h});
+ b.x=x0;b.y=y0;b.w=w;b.h=h;b.af=Math.abs(A)/2;
+ b.pp=nodes.map(a=>({u:(a.x+dx-x0)/w,v:(a.y+dy-y0)/h,c:a.c?[(a.c[0]+dx-x0)/w,(a.c[1]+dy-y0)/h]:null}))}
 function penDown(e,p){if(!pen)pen={nodes:[],cur:null};
  const n=pen.nodes,q=sp(p,-1,n[n.length-1],e.shiftKey);
  if(n.length>=3&&Math.hypot(q.x-n[0].x,q.y-n[0].y)<0.25){penEnd(true);return}
@@ -565,7 +700,7 @@ function penEnd(close){if(!pen)return;const n=pen.nodes,bef=snapState();
  if(close&&n.length>=3)mkPath(n.map(o=>({...o})));
  else if(n.length>=2){for(let i=0;i<n.length-1;i++){const a=n[i],b=n[i+1];
   st.l.push(a.c?{t:"curve",a:[a.x,a.y],b:[b.x,b.y],q:a.c,c:"#2f6fed",w:3}:{t:"line",a:[a.x,a.y],b:[b.x,b.y],c:"#2f6fed",w:3})}selL=st.l.length-1}
- pen=null;drag=null;pushHist(bef);setTool("sel");tab("sel");all()}
+ const closed=close&&n.length>=3;pen=null;drag=null;pushHist(bef);setTool(closed?"sel":tool);tab("sel");all()}
 function autoClose(ei){const E=st.l[ei];if(!E)return;
  const key=p=>Math.round(p[0]*50)+","+Math.round(p[1]*50),ka=key(E.a),kb=key(E.b);if(ka===kb)return;
  const adj={};st.l.forEach((L,i)=>{if(i===ei)return;const u=key(L.a),v=key(L.b);(adj[u]=adj[u]||[]).push([i,v,0]);(adj[v]=adj[v]||[]).push([i,u,1])});
@@ -577,6 +712,29 @@ function autoClose(ei){const E=st.l[ei];if(!E)return;
  if(cyc.length<3&&!nodes.some(n=>n.c))return;
  const rm=new Set(cyc.map(c=>c.i));st.l=st.l.filter((_,i)=>!rm.has(i));mkPath(nodes)}
 $("cv").addEventListener("dblclick",()=>{if(pen)penEnd(false)});
+
+/* ===== Cắt (trim) và ranh đất tự do ===== */
+function lpoly(L){const o=[];if(L.t==="curve"&&L.q){for(let i=0;i<=24;i++){const u=i/24,k0=(1-u)*(1-u),k1=2*u*(1-u),k2=u*u;o.push([k0*L.a[0]+k1*L.q[0]+k2*L.b[0],k0*L.a[1]+k1*L.q[1]+k2*L.b[1]])}}else o.push(L.a,L.b);return o}
+function trimAt(e){
+ const h=e.target.closest("[data-l]");if(!h)return;const ti=+h.dataset.l,T=st.l[ti];if(!T)return;
+ const p0=pt(e),tp=lpoly(T),nn=tp.length-1;let bd=1e9,tc=0;
+ for(let i=0;i<nn;i++){const A=tp[i],B=tp[i+1],dx=B[0]-A[0],dy=B[1]-A[1],l2=dx*dx+dy*dy||1e-9;let s=Math.max(0,Math.min(1,((p0.x-A[0])*dx+(p0.y-A[1])*dy)/l2));const d=Math.hypot(p0.x-A[0]-s*dx,p0.y-A[1]-s*dy);if(d<bd){bd=d;tc=(i+s)/nn}}
+ const cut=[],hit=poly=>{for(let j=0;j<poly.length-1;j++){const C=poly[j],D=poly[j+1],r2=[D[0]-C[0],D[1]-C[1]];
+  for(let i=0;i<nn;i++){const A=tp[i],B=tp[i+1],r1=[B[0]-A[0],B[1]-A[1]],den=r1[0]*r2[1]-r1[1]*r2[0];if(Math.abs(den)<1e-12)continue;
+   const qx=C[0]-A[0],qy=C[1]-A[1],s=(qx*r2[1]-qy*r2[0])/den,u=(qx*r1[1]-qy*r1[0])/den;
+   if(s>=-1e-9&&s<=1+1e-9&&u>=-1e-9&&u<=1+1e-9)cut.push((i+Math.max(0,Math.min(1,s)))/nn)}}};
+ st.l.forEach((L,i)=>{if(i!==ti)hit(lpoly(L))});const gp=geo().pts;hit(gp.concat([gp[0]]));
+ let lo=0,hi=1;cut.filter(t=>t>1e-4&&t<1-1e-4).forEach(t=>{if(t<tc)lo=Math.max(lo,t);else hi=Math.min(hi,t)});
+ const isC=T.t==="curve"&&T.q,at=t=>{if(!isC)return[T.a[0]+(T.b[0]-T.a[0])*t,T.a[1]+(T.b[1]-T.a[1])*t];const u=1-t;return[u*u*T.a[0]+2*u*t*T.q[0]+t*t*T.b[0],u*u*T.a[1]+2*u*t*T.q[1]+t*t*T.b[1]]};
+ const sub=(t0,t1)=>{const n={...T,a:at(t0),b:at(t1)};if(isC){const A0=at(t0),k=t1-t0;n.q=[A0[0]+k*((1-t0)*(T.q[0]-T.a[0])+t0*(T.b[0]-T.q[0])),A0[1]+k*((1-t0)*(T.q[1]-T.a[1])+t0*(T.b[1]-T.q[1]))]}return n};
+ const bef=snapState(),rep=[];if(lo>0)rep.push(sub(0,lo));if(hi<1)rep.push(sub(hi,1));
+ st.l.splice(ti,1,...rep);selL=-1;
+ if($("dm").value==="join")for(let k=0;k<rep.length;k++){const n=st.l.length;autoClose(ti+k);if(st.l.length<n)break}
+ pushHist(bef);if(lotKeep){setTool("sel");tab("lot")}all()}
+$("lotDraw").onclick=()=>{if(lotDraw){lotDraw=false;setTool("sel");all();return}
+ lotDraw=true;if(st.mode!=="free"){commit();st.mode="free";lotFill()}
+ setTool(tool==="curve"?"curve":"line");tab("lot");all()};
+$("lotClr").onclick=()=>{commit();st.fp=null;lotDraw=false;all()};
 
 /* ===== Xuất theo tỉ lệ in ===== */
 const PAPER={A4:[210,297],A3:[297,420],A2:[420,594],A1:[594,841]},SCL=[10,20,25,50,75,100,150,200,250,300,400,500,1000,2000],MG=10;
@@ -602,6 +760,7 @@ function closePv(){if(pvU)URL.revokeObjectURL(pvU);pvU="";$("pvimg").removeAttri
 $("pvdl").onclick=()=>{if(pvB)dlBlob(pvB,pvN)};$("pvx").onclick=closePv;
 $("pv").addEventListener("click",e=>{if(e.target.id==="pv")closePv()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pv").hidden)closePv()});
+document.addEventListener("keyup",e=>{if(e.key==="Shift"&&drag&&drag.m==="m"&&drag.ax){drag.ax="";all()}});
 const pinf=o=>o.pl?` · ${$("pp").value} ${o.pl.pw>o.pl.ph?"ngang":"dọc"} · tỉ lệ 1:${o.pl.den}`:" · theo màn hình";
 $("expsvg").onclick=()=>{const o=buildSvg();openPv(new Blob([o.svg],{type:"image/svg+xml;charset=utf-8"}),(st.pn||"so-do-khoi")+o.tag+".svg","SVG vector"+pinf(o))};
 $("exppng").onclick=()=>{
@@ -627,8 +786,8 @@ document.addEventListener("keydown",e=>{
  if(dirs[e.key]&&sel>=0&&st.b[sel]&&!st.b[sel].k&&selL<0){
   e.preventDefault();commit();
   const stp=e.shiftKey?0.01:(parseFloat($("step").value)||0.05);
-  st.b[sel].x=Math.max(0,+(st.b[sel].x+dirs[e.key][0]*stp).toFixed(4));
-  st.b[sel].y=Math.max(0,+(st.b[sel].y+dirs[e.key][1]*stp).toFixed(4));
+  st.b[sel].x=+(st.b[sel].x+dirs[e.key][0]*stp).toFixed(4);
+  st.b[sel].y=+(st.b[sel].y+dirs[e.key][1]*stp).toFixed(4);
   all();
  }
 });
@@ -637,7 +796,7 @@ const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 function listPlans(){$("pl").innerHTML=plans().map(p=>`<div class="${p.id===st.pid?"on":""}" data-p="${p.id}"><b>${esc(p.name)}</b><button data-x="${p.id}">✕</button></div>`).join("")}
 function ensurePlan(){st.l=st.l||[];const a=plans();if(!st.pid||!a.some(p=>p.id===st.pid)){st.pid=st.pid||nid();st.pn=st.pn||"Phương án "+(a.length+1);a.unshift({id:st.pid,name:st.pn,ts:Date.now(),d:pdata()});putPlans(a)}}
 function openPlan(id){const r=plans().find(p=>p.id===id);if(!r)return;st=Object.assign({mode:"rect",W:8,D:12,q:{a:8,b:12,c:8,d:12,e:14.42},b:[],l:[]},JSON.parse(JSON.stringify(r.d)),{pid:r.id,pn:r.name});sel=st.b.length?0:-1;selL=-1;hist=[];redoSt=[];updHistBtn();$("pn").value=r.name;lotFill();all();listPlans()}
-function newPlan(cp){const a=plans(),o=cp?pdata():{mode:st.mode,W:st.W,D:st.D,q:{...st.q},b:[],l:[]},id=nid();a.unshift({id,name:cp?st.pn+" (bản sao)":"Phương án "+(a.length+1),ts:Date.now(),d:o});putPlans(a);openPlan(id)}
+function newPlan(cp){const a=plans(),o=cp?pdata():{mode:st.mode,W:st.W,D:st.D,q:{...st.q},fp:st.fp?JSON.parse(JSON.stringify(st.fp)):null,b:[],l:[]},id=nid();a.unshift({id,name:cp?st.pn+" (bản sao)":"Phương án "+(a.length+1),ts:Date.now(),d:o});putPlans(a);openPlan(id)}
 $("pnew").onclick=()=>newPlan(false);$("pdup").onclick=()=>newPlan(true);
 $("pn").addEventListener("input",e=>{const a=plans(),r=a.find(p=>p.id===st.pid);if(r){r.name=e.target.value||"Không tên";putPlans(a);st.pn=r.name;listPlans()}});
 $("pl").addEventListener("click",e=>{const x=e.target.dataset.x;
@@ -657,13 +816,14 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>draw())
 lotFill();ensurePlan();setTheme(t0);all();listPlans();$("pn").value=st.pn||"";
 
 /* ===== Giao diện: tab, gợi ý, thanh bút ===== */
-function tab(n){document.querySelectorAll(".pane").forEach(p=>p.hidden=p.dataset.pane!==n);document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===n))}
-document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)tab(b.dataset.tab)});
+function tab(n){if(lotKeep){lotKeep=false;n="lot"}else if(lotDraw)n="lot";const ch=curTab!==n;curTab=n;document.querySelectorAll(".pane").forEach(p=>p.hidden=p.dataset.pane!==n);document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===n));if(ch)try{draw()}catch(e){}}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){lotDraw=false;tab(b.dataset.tab)}});
 $("cv").addEventListener("pointerdown",e=>{if(tool==="sel"&&e.target.closest("g[data-i],[data-l]"))tab("sel")});
 function updHint(){const ln=tool==="line"||tool==="curve",pm=$("dm").value==="pen";
- $("th2").textContent=tool==="sel"?"Chạm/kéo khối để chọn và di chuyển · chấm tròn trên đỉnh: xoay · tay nắm quanh khối: đổi kích thước"
+if(tool==="trim"){$("th2").textContent="Cắt: bấm vào đoạn nét muốn bỏ · đoạn đó bị cắt tới giao điểm gần nhất với nét khác hoặc ranh đất (không có giao điểm thì xoá cả nét)";$("penbar").hidden=true;return}
+ $("th2").textContent=(lotDraw?"[Đang vẽ ranh đất] ":"")+(tool==="sel"?"Chạm/kéo khối để chọn và di chuyển · chấm tròn trên đỉnh: xoay · tay nắm quanh khối: đổi kích thước"
   :ln?(pm?"Bấm từng điểm"+(tool==="curve"?" (kéo để uốn cong đoạn vừa vẽ)":"")+" · bấm lại điểm đầu hoặc ‘Khép kín’ để tạo khối · Shift khóa ngang/dọc":"Kéo từ điểm đầu đến điểm cuối · các nét nối kín sẽ tự gộp thành khối · Shift khóa ngang/dọc")
-  :"Kéo trên bản vẽ để tạo "+({rect:"khối chữ nhật",ellipse:"hình tròn",tri:"tam giác"}[tool]);
+  :"Kéo trên bản vẽ để tạo "+({rect:"khối chữ nhật",ellipse:"hình tròn",tri:"tam giác"}[tool]));
  $("penbar").hidden=!(ln&&pm)}
 $("dm").addEventListener("change",updHint);
 $("pbUndo").onclick=()=>{if(pen){pen.nodes.pop();if(!pen.nodes.length)pen=null;draw()}};
@@ -727,6 +887,7 @@ updHint();
  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
  const look=(e,c,u)=>{const z=nrm([e[0]-c[0],e[1]-c[1],e[2]-c[2]]),x=nrm(crs(u,z)),y=crs(z,x);
   return new Float32Array([x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0, -dot(x,e),-dot(y,e),-dot(z,e),1])};
+ const cam=()=>{const ce=Math.cos(v3.el),se=Math.sin(v3.el),sa=Math.sin(v3.az),ca=Math.cos(v3.az),z=[sa*ce,se,ca*ce],u=[-se*sa,ce,-se*ca];return{z,u,x:nrm(crs(u,z))}};
  const eye=()=>{const ce=Math.cos(v3.el);return[v3.tx+v3.d*ce*Math.sin(v3.az),v3.ty+v3.d*Math.sin(v3.el),v3.tz+v3.d*ce*Math.cos(v3.az)]};
  const hOf=b=>b.z>0?+b.z:3;
  let stk={};try{stk=JSON.parse(localStorage.getItem("sds")||"{}")||{}}catch(e){}
@@ -792,7 +953,18 @@ updHint();
    v3.anch.push({n:b.n,h:hh,x:b.x+b.w/2,y:y1,z:b.y+b.h/2,s:isSel,pl:pl.cur?"":(pl.name||"·")});
    v3.pick.push({pid:pl.id,i,cur:pl.cur,tris:pk})}));
   v3.maxH=maxH;
-  [["A",A],["T",T],["L",Ln]].forEach(([k,arr])=>{const o=v3.buf[k];if(o)gl.deleteBuffer(o.b);
+  const AX=[],AXD=[];v3.axl=[];
+  if(AXS.d3){const ao=axO(),ox=ao.x,oz=ao.y,Lh=Math.ceil(Math.max(gm.W,gm.D,maxH,5)*1.25),Linf=4000,Lt=Lh*2,ts=Lt<=30?1:Lt<=60?2:Math.ceil(Lt/150)*5,Lneg=Math.max(Lh*4,60),Lc=Lneg,sd=Lneg/120;
+   const ax=(nm,c,d,p1,p2)=>{const m=(k,t)=>[d[0]*k+p1[0]*t[0]+p2[0]*t[1],d[1]*k+p1[1]*t[0]+p2[1]*t[1],d[2]*k+p1[2]*t[0]+p2[2]*t[1]],dm=c.map(v=>v*.75);
+    const sg=(a,b,col)=>{pv(AX,a[0]+ox,a[1],a[2]+oz,0,0,0,col,1);pv(AX,b[0]+ox,b[1],b[2]+oz,0,0,0,col,1)};
+    sg(m(0,[0,0]),m(Linf,[0,0]),c);
+     for(let s2=-Lc;s2<Lc;s2+=.6){const a=m(s2,[0,0]),b2=m(s2+.3,[0,0]);pv(AXD,a[0]+ox,a[1],a[2]+oz,0,0,0,c,.5);pv(AXD,b2[0]+ox,b2[1],b2[2]+oz,0,0,0,c,.5)}
+        for(let s=0;s<Lneg;s+=sd)sg(m(-s,[0,0]),m(-s-sd/2,[0,0]),dm);
+    for(let k=-Lt;k<=Lt;k+=ts){if(!k)continue;sg(m(k,[.1,0]),m(k,[-.1,0]),k>0?c:dm)}
+    v3.axl.push({t:"+"+nm,x:d[0]*(Lh+1)+ox,y:d[1]*(Lh+1),z:d[2]*(Lh+1)+oz,c},{t:"−"+nm,x:-d[0]*(Lh+1)+ox,y:-d[1]*(Lh+1),z:-d[2]*(Lh+1)+oz,c:dm})};
+   ax("X",[.9,.28,.3],[1,0,0],[0,1,0],[0,0,1]);ax("Y",[.18,.66,.31],[0,0,1],[1,0,0],[0,1,0]);ax("Z",[.23,.51,.96],[0,1,0],[1,0,0],[0,0,1]);
+   v3.axl.push({t:"O",x:-.35+ox,y:.25,z:-.35+oz,c:tx});v3.axLh=Lh}
+  [["A",A],["T",T],["L",Ln],["X",AX],["XD",AXD]].forEach(([k,arr])=>{const o=v3.buf[k];if(o)gl.deleteBuffer(o.b);
    const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);v3.buf[k]={b,n:arr.length/10}})}
 
  function fit(){const g=geo(),H=v3.maxH||3,R=Math.hypot(g.W,g.D,H)/2,w=c3.clientWidth||800,h=c3.clientHeight||500,fx=2*Math.atan(Math.tan(v3.fov/2)*w/h);
@@ -807,7 +979,7 @@ updHint();
   const dpr=sizeCanvas(),W=c3.width,H=c3.height,R=v3.R||10;
   v3.d=Math.max(R*.15,Math.min(R*10,v3.d));v3.near=Math.max(.02,v3.d*.01);v3.far=v3.d+R*40;
   gl.viewport(0,0,W,H);const bg=v3.bg||[.95,.95,.96];gl.clearColor(bg[0],bg[1],bg[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  const M=mul(persp(v3.fov,W/H,v3.near,v3.far),look(eye(),[v3.tx,v3.ty,v3.tz],[0,1,0]));
+  const M=mul(persp(v3.fov,W/H,v3.near,v3.far),look(eye(),[v3.tx,v3.ty,v3.tz],cam().u));
   v3.M=M;gl.useProgram(v3.prog);gl.uniformMatrix4fv(v3.uM,false,M);gl.uniform3fv(v3.uL,nrm([-.45,.85,.5]));
   const dr=(k,mode)=>{const o=v3.buf[k];if(!o||!o.n)return;gl.bindBuffer(gl.ARRAY_BUFFER,o.b);
    gl.enableVertexAttribArray(v3.aP);gl.vertexAttribPointer(v3.aP,3,gl.FLOAT,false,40,0);
@@ -816,8 +988,12 @@ updHint();
   gl.enable(gl.DEPTH_TEST);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);dr("A",gl.TRIANGLES);
   gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);dr("T",gl.TRIANGLES);gl.depthMask(true);gl.disable(gl.BLEND);
   gl.disable(gl.POLYGON_OFFSET_FILL);dr("L",gl.LINES);
+  if(AXS.d3){gl.depthMask(false);gl.depthFunc(gl.LEQUAL);dr("X",gl.LINES);/* phần bị khối che: nét đứt mờ */gl.enable(gl.BLEND);gl.depthFunc(gl.GREATER);dr("XD",gl.LINES);gl.disable(gl.BLEND);gl.depthFunc(gl.LEQUAL);gl.depthMask(true)}
   /* nhãn: nhãn bị che hoặc bị chồng lên nhau sẽ mờ đi (không bị xóa) */
   ctx.clearRect(0,0,W,H);
+  if(AXS.d3&&v3.axl){const bc=(v3.bg||[1,1,1]).map(v=>Math.round(v*255));ctx.textAlign="center";ctx.lineJoin="round";ctx.font=`700 ${13*dpr}px system-ui,sans-serif`;ctx.lineWidth=3*dpr;
+   v3.axl.forEach(a=>{const q=pr(M,a.x,a.y,a.z);if(q[2]<=0)return;const sx=(q[0]*.5+.5)*W,sy=(1-(q[1]*.5+.5))*H;ctx.strokeStyle=`rgb(${bc})`;ctx.fillStyle=`rgb(${a.c.map(v=>Math.round(v*255))})`;ctx.strokeText(a.t,sx,sy);ctx.fillText(a.t,sx,sy)})}
+  if(AXS.d3&&axHi){const q=pr(M,axHi[0],.02,axHi[1]);if(q[2]>0){ctx.strokeStyle="#e8742a";ctx.lineWidth=2.5*dpr;ctx.beginPath();ctx.arc((q[0]*.5+.5)*W,(1-(q[1]*.5+.5))*H,9*dpr,0,7);ctx.stroke()}}
   if($("b3lb").checked){
    const css=getComputedStyle(document.documentElement),txc=css.getPropertyValue("--tx").trim()||"#222",bgc=css.getPropertyValue("--bg").trim()||"#fff",fam='system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',e0=eye(),L=[];
    const visible=a=>{const dx=a.x-e0[0],dy=a.y+.05-e0[1],dz=a.z-e0[2],d=Math.hypot(dx,dy,dz)||1,ray={o:e0,d:[dx/d,dy/d,dz/d]};
@@ -847,10 +1023,10 @@ updHint();
   v3.prog=p;v3.aP=gl.getAttribLocation(p,"aP");v3.aN=gl.getAttribLocation(p,"aN");v3.aC=gl.getAttribLocation(p,"aC");
   v3.uM=gl.getUniformLocation(p,"uM");v3.uL=gl.getUniformLocation(p,"uL");v3.gl=gl;return true}
 
- const H3="3D: bấm vào khối để chọn · kéo chuột trái để xoay · chuột phải hoặc Shift + kéo để di chuyển · cuộn để zoom · chỉnh Cao / Cao độ đáy ở tab Khu vực · “Chồng PA” để xem nhiều phương án cùng lúc · cảm ứng: 1 ngón xoay, 2 ngón zoom + di chuyển";
+ const H3="3D: bấm vào khối để chọn · kéo chuột trái để xoay tự do 360° · chuột phải hoặc Shift + kéo để di chuyển · cuộn để zoom · chỉnh Cao / Cao độ đáy ở tab Khu vực · “Chồng PA” để xem nhiều phương án cùng lúc · cảm ứng: 1 ngón xoay, 2 ngón zoom + di chuyển";
  function set3d(on){
   if(on&&!initGL()){$("th2").textContent="Trình duyệt hoặc thiết bị này không hỗ trợ WebGL nên chưa mở được chế độ 3D.";return}
-  v3.on=on;$("cv").toggleAttribute("hidden",on);document.querySelector(".zb").hidden=on;wrap.hidden=!on;
+  v3.on=on;$("cv").toggleAttribute("hidden",on);document.querySelector(".zb").hidden=on;$("b2bar").hidden=on;wrap.hidden=!on;
   $("m2").classList.toggle("p",!on);$("m3").classList.toggle("p",on);
   if(on){setTool("sel");$("th2").textContent=H3;v3.fade=!!stk._fade;build();fit();need();if(!$("sp").hidden)renderSP()}else{updHint();draw()}}
  window.sync3d=()=>{if(v3.on){build();need();if(!$("sp").hidden&&!$("sp").contains(document.activeElement))renderSP()}};
@@ -859,14 +1035,15 @@ updHint();
  document.addEventListener("keydown",e=>{if(v3.on&&(e.key==="Delete"||e.key==="Backspace")&&!e.target.matches("input,textarea,select"))e.stopImmediatePropagation()},true);
 
  /* góc nhìn nhanh */
- wrap.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const k=b.dataset.v;
-  if(k==="p"){v3.az=.55;v3.el=.62}else if(k==="t"){v3.az=0;v3.el=1.553}else{v3.az=0;v3.el=.08}fit();need()});
+ wrap.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{
+  v3.az=.55;v3.el=.62;fit();need()});
+ {const t=$("b3tg"),bx=t.parentNode;t.onclick=()=>{const o=bx.classList.toggle("open");t.classList.toggle("p",o);t.setAttribute("aria-expanded",o)}}
+ {const b=$("b3ax"),sy=()=>b.classList.toggle("p",AXS.d3);sy();b.onclick=()=>{AXS.d3=!AXS.d3;saveAx();sy();build();need()}}
+ {const b=$("zax"),sy=()=>b.classList.toggle("p",AXS.d2);sy();b.onclick=()=>{AXS.d2=!AXS.d2;saveAx();sy();draw()}}
  $("b3fit").onclick=()=>{fit();need()};{const lb=$("b3lb"),sy=()=>lb.parentNode.classList.toggle("p",lb.checked);sy();lb.onchange=()=>{sy();need()}}
- $("b3shot").onclick=()=>{render();const t=document.createElement("canvas");t.width=c3.width;t.height=c3.height;const x=t.getContext("2d");x.drawImage(c3,0,0);x.drawImage(cl,0,0);
-  t.toBlob(b=>{if(b)openPv(b,(st.pn||"so-do-khoi")+"_3D.png","PNG 3D "+t.width+"×"+t.height+" px")},"image/png")};
-
+ 
  /* chọn khối bằng cách bấm (dò tia) */
- function rayAt(cx,cy){const r=c3.getBoundingClientRect(),w=r.width||1,h=r.height||1,e=eye(),z=nrm([e[0]-v3.tx,e[1]-v3.ty,e[2]-v3.tz]),x=nrm(crs([0,1,0],z)),y=crs(z,x),th=Math.tan(v3.fov/2),nx=(2*(cx-r.left)/w-1)*th*w/h,ny=(1-2*(cy-r.top)/h)*th;
+ function rayAt(cx,cy){const r=c3.getBoundingClientRect(),w=r.width||1,h=r.height||1,e=eye(),z=nrm([e[0]-v3.tx,e[1]-v3.ty,e[2]-v3.tz]),x=nrm(crs(cam().u,z)),y=crs(z,x),th=Math.tan(v3.fov/2),nx=(2*(cx-r.left)/w-1)*th*w/h,ny=(1-2*(cy-r.top)/h)*th;
   return{o:e,d:nrm([-z[0]+x[0]*nx+y[0]*ny,-z[1]+x[1]*nx+y[1]*ny,-z[2]+x[2]*nx+y[2]*ny])}}
  function mt(r,t){const e1=[t[3]-t[0],t[4]-t[1],t[5]-t[2]],e2=[t[6]-t[0],t[7]-t[1],t[8]-t[2]],p=crs(r.d,e2),det=dot(e1,p);if(Math.abs(det)<1e-9)return -1;
   const iv=1/det,sv=[r.o[0]-t[0],r.o[1]-t[1],r.o[2]-t[2]],u=dot(sv,p)*iv;if(u<0||u>1)return -1;const q=crs(sv,e1),v=dot(r.d,q)*iv;if(v<0||u+v>1)return -1;return dot(e2,q)*iv}
@@ -876,7 +1053,7 @@ updHint();
   if(!o){sel=-1;selL=-1;all();return}
   if(!o.cur){const old=st.pid;(stk[old]=stk[old]||{}).on=true;svs();openPlan(o.pid)}
   sel=o.i;selL=-1;tab("sel");all()}
- let hv=0;function hover(e){if(hv)return;hv=requestAnimationFrame(()=>{hv=0;c3.style.cursor=hit(e.clientX,e.clientY)?"pointer":"grab"})}
+ let hv=0;function hover(e){if(hv)return;hv=requestAnimationFrame(()=>{hv=0;c3.style.cursor=axHit3(e)?"move":hit(e.clientX,e.clientY)?"pointer":"grab"})}
 
  /* bảng chồng phương án */
  function renderSP(){const ps=plans().slice().reverse(),cur=st.pid;
@@ -895,19 +1072,43 @@ updHint();
   svs();renderSP();build();need()}
 
  /* điều khiển: xoay / di chuyển / zoom */
- function pan3(dx,dy){const k=2*v3.d*Math.tan(v3.fov/2)/(c3.clientHeight||1),Rg=[Math.cos(v3.az),0,-Math.sin(v3.az)],ce=Math.cos(v3.el),z=[Math.sin(v3.az)*ce,Math.sin(v3.el),Math.cos(v3.az)*ce],U=crs(z,Rg);
+ function pan3(dx,dy){const k=2*v3.d*Math.tan(v3.fov/2)/(c3.clientHeight||1),cm=cam(),Rg=cm.x,U=cm.u;
   v3.tx+=(-Rg[0]*dx+U[0]*dy)*k;v3.ty+=(-Rg[1]*dx+U[1]*dy)*k;v3.tz+=(-Rg[2]*dx+U[2]*dy)*k;need()}
- function orbit(dx,dy){v3.az-=dx*.007;v3.el=Math.max(.03,Math.min(1.553,v3.el+dy*.006));need()}
+ function orbit(dx,dy){const fl=Math.cos(v3.el)<0?-1:1;v3.az-=dx*.007*fl;let e=v3.el+dy*.006;const T=2*Math.PI;e=((e+Math.PI)%T+T)%T-Math.PI;v3.el=e;need()}
  function zoom3(f){v3.d*=f;need()}
+ /* kéo trục trong 3D: chạm vào trục X/Y/Z hoặc điểm O rồi kéo trên mặt đất */
+ let axd=null;
+ const segD=(px,py,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy;let t=l2?((px-a[0])*dx+(py-a[1])*dy)/l2:0;t=Math.max(0,Math.min(1,t));return Math.hypot(px-a[0]-t*dx,py-a[1]-t*dy)};
+ function axHit3(e){
+  if(!AXS.d3||!v3.M||!v3.on)return null;
+  const r=c3.getBoundingClientRect(),M=v3.M,Lh=v3.axLh||10,o=axO(),px=e.clientX,py=e.clientY;
+  const proj=(x,y,z)=>{const q=pr(M,x,y,z);return q[2]<=0?null:[r.left+(q[0]*.5+.5)*r.width,r.top+(1-(q[1]*.5+.5))*r.height]};
+  const O=proj(o.x,0,o.y);if(O&&Math.hypot(px-O[0],py-O[1])<12)return"o";
+  let best=null,bd=8;const T=Math.max(Lh,v3.d*6);
+  [["x",[1,0,0]],["y",[0,0,1]],["z",[0,1,0]]].forEach(([k,d])=>{let pv0=null;
+   for(let t=-T;t<=T+1e-6;t+=T/150){const q=proj(o.x+d[0]*t,d[1]*t,o.y+d[2]*t);if(q&&pv0){const dd=segD(px,py,pv0,q);if(dd<bd){bd=dd;best=k}}pv0=q}});
+  return best}
+ function ground(e){const ray=rayAt(e.clientX,e.clientY);if(Math.abs(ray.d[1])<1e-6)return null;const t=-ray.o[1]/ray.d[1];if(t<0)return null;return{x:ray.o[0]+t*ray.d[0],y:ray.o[2]+t*ray.d[2]}}
+ function ax3Down(e){
+  if(e.button!==0||e.shiftKey||ptr.size)return false;
+  const h=axHit3(e);if(!h)return false;const g=ground(e),o=axO();if(!g)return false;
+  axd={ax:h==="z"?"o":h,before:snapState(),dx:g.x-o.x,dy:g.y-o.y};axHi=null;
+  try{c3.setPointerCapture(e.pointerId)}catch(x){}c3.style.cursor="grabbing";return true}
+ function ax3Move(e){
+  if(!axd)return false;const g=ground(e);if(!g)return true;
+  const o=axO(),pxm=(c3.clientHeight||1)/(2*v3.d*Math.tan(v3.fov/2)),tol=12/pxm;let x=o.x,y=o.y;
+  if(axd.ax!=="x")x=sn(g.x-axd.dx);if(axd.ax!=="y")y=sn(g.y-axd.dy);
+  axApply(axd.ax,x,y,tol);build();need();return true}
+ function ax3Up(){if(!axd)return false;const b=axd.before;axd=null;axHi=null;pushHist(b);build();need();c3.style.cursor="grab";return true}
  const ptr=new Map();let pp=null,multi=false;
  const two=()=>{const a=[...ptr.values()];return{d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1,x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2}};
- c3.addEventListener("pointerdown",e=>{try{c3.setPointerCapture(e.pointerId)}catch(x){}ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button,mv:0});c3.style.cursor="grabbing";if(ptr.size>=2){multi=true;pp=two()}});
- c3.addEventListener("pointermove",e=>{const p=ptr.get(e.pointerId);
+ c3.addEventListener("pointerdown",e=>{if(ax3Down(e))return;try{c3.setPointerCapture(e.pointerId)}catch(x){}ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button,mv:0});c3.style.cursor="grabbing";if(ptr.size>=2){multi=true;pp=two()}});
+ c3.addEventListener("pointermove",e=>{if(ax3Move(e))return;const p=ptr.get(e.pointerId);
   if(!p){if(!ptr.size&&e.buttons===0)hover(e);return}
   const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;p.mv+=Math.abs(dx)+Math.abs(dy);
   if(ptr.size>=2){const t=two();if(pp){zoom3(pp.d/t.d);pan3(t.x-pp.x,t.y-pp.y)}pp=t}
   else if(p.b===1||p.b===2||e.shiftKey)pan3(dx,dy);else orbit(dx,dy)});
- const up=e=>{const p=ptr.get(e.pointerId);
+ const up=e=>{if(ax3Up(e))return;const p=ptr.get(e.pointerId);
   if(p&&e.type==="pointerup"&&ptr.size===1&&!multi&&p.b===0&&p.mv<6)pickSel(e);
   ptr.delete(e.pointerId);if(ptr.size<2)pp=null;if(!ptr.size){multi=false;c3.style.cursor="grab"}};
  c3.addEventListener("pointerup",up);c3.addEventListener("pointercancel",up);
